@@ -1,5 +1,0 @@
-#profile-title: base64:VmVyaWZpZWQgTk8gUHJveGllcw==
-#profile-update-interval: 1
-#subscription-userinfo: upload=0; download=0; total=10737418240000000; expire=2546249531
-#profile-web-page-url: https://github.com/cannykorea102030-wq/best-v2ray-sub
-vless://656823aa-f266-4698-b462-1c7d68076d14@18.245.62.76:443?path=/?Telegram---@iranping24---@iranping24---@iranping24---@iranping24---@iranping24---@iranping24---@iranping24//&security=tls&alpn=http/1.1&encryption=none&insecure=0&host=d2a1gr4sy2alwn.cloudfront.net&fp=chrome&type=ws&allowInsecure=0&sni=d2a1gr4sy2alwn.cloudfront.net#%F0%9F%87%B3%F0%9F%87%B4%20Norway%20%28%2301%29%20%7C%20IP%3A2001%3A41d0%3Aab0b%3A0%3Af816%3A3eff%3Afef6%3Aa089%20%7C%20554ms%20%7C%2016.4Mbps%20%7C%20Clean%3A56%20%7C%20vless
