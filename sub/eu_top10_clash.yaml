@@ -1,0 +1,30 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: warning
+proxies:
+  - {"name": "🇩🇪 Germany 01 (77ms Clean51)", "type": "ss", "server": "149.40.57.135", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
+  - {"name": "🇩🇪 Germany 02 (85ms Clean54)", "type": "ss", "server": "149.40.57.133", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
+  - {"name": "🇫🇷 France 04 (270ms Clean56)", "type": "ss", "server": "23.162.152.22", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
+  - {"name": "🇫🇷 France 05 (260ms Clean56)", "type": "ss", "server": "167.17.64.22", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
+  - {"name": "🇫🇷 France 06 (272ms Clean56)", "type": "ss", "server": "172.99.189.142", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
+  - {"name": "🇫🇷 France 07 (357ms Clean56)", "type": "vless", "server": "62.210.91.2", "port": 23576, "uuid": "48ff2b70-e180-582f-8866-d9a2edeed5f5", "tls": true, "skip-cert-verify": false, "network": "tcp", "flow": "xtls-rprx-vision", "servername": "fuck.rkn", "reality-opts": {"public-key": "1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s", "short-id": "01"}}
+  - {"name": "🇫🇷 France 08 (271ms Clean56)", "type": "ss", "server": "38.109.228.110", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
+  - {"name": "🇩🇪 Germany 09 (501ms Clean56)", "type": "vless", "server": "18.173.205.64", "port": 443, "uuid": "656823aa-f266-4698-b462-1c7d68076d14", "tls": true, "skip-cert-verify": false, "network": "ws", "servername": "d2xs59pu74epaq.cloudfront.net", "client-fingerprint": "chrome", "ws-opts": {"path": "/?Telegram---@iranping24---@iranping24---@iranping24---@iranping24---@iranping24---@iranping24---@iranping24//", "headers": {"Host": "d2xs59pu74epaq.cloudfront.net"}}}
+  - {"name": "🇫🇷 France 10 (348ms Clean56)", "type": "vless", "server": "62.210.91.10", "port": 23576, "uuid": "48ff2b70-e180-582f-8866-d9a2edeed5f5", "tls": true, "skip-cert-verify": false, "network": "tcp", "flow": "xtls-rprx-vision", "servername": "fuck.rkn", "client-fingerprint": "chrome", "reality-opts": {"public-key": "1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s", "short-id": "01"}}
+proxy-groups:
+  - name: "SELECT"
+    type: select
+    proxies: ["AUTO-BEST", "FALLBACK", "🇩🇪 Germany 01 (77ms Clean51)", "🇩🇪 Germany 02 (85ms Clean54)", "🇫🇷 France 04 (270ms Clean56)", "🇫🇷 France 05 (260ms Clean56)", "🇫🇷 France 06 (272ms Clean56)", "🇫🇷 France 07 (357ms Clean56)", "🇫🇷 France 08 (271ms Clean56)", "🇩🇪 Germany 09 (501ms Clean56)", "🇫🇷 France 10 (348ms Clean56)"]
+  - name: "AUTO-BEST"
+    type: url-test
+    proxies: ["🇩🇪 Germany 01 (77ms Clean51)", "🇩🇪 Germany 02 (85ms Clean54)", "🇫🇷 France 04 (270ms Clean56)", "🇫🇷 France 05 (260ms Clean56)", "🇫🇷 France 06 (272ms Clean56)", "🇫🇷 France 07 (357ms Clean56)", "🇫🇷 France 08 (271ms Clean56)", "🇩🇪 Germany 09 (501ms Clean56)", "🇫🇷 France 10 (348ms Clean56)"]
+    url: "https://cp.cloudflare.com/generate_204"
+    interval: 300
+  - name: "FALLBACK"
+    type: fallback
+    proxies: ["🇩🇪 Germany 01 (77ms Clean51)", "🇩🇪 Germany 02 (85ms Clean54)", "🇫🇷 France 04 (270ms Clean56)", "🇫🇷 France 05 (260ms Clean56)", "🇫🇷 France 06 (272ms Clean56)", "🇫🇷 France 07 (357ms Clean56)", "🇫🇷 France 08 (271ms Clean56)", "🇩🇪 Germany 09 (501ms Clean56)", "🇫🇷 France 10 (348ms Clean56)"]
+    url: "https://cp.cloudflare.com/generate_204"
+    interval: 300
+rules:
+  - MATCH,SELECT
