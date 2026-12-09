@@ -20,6 +20,18 @@ def main() -> int:
     parser.add_argument("--batch-size", type=int, default=25, help="Proxies per Xray instance batch")
     parser.add_argument("--xray-bin", type=str, default=None, help="Explicit path to xray binary")
     parser.add_argument("--repo", type=str, default="", help="GitHub OWNER/REPO slug for subscription URLs")
+    parser.add_argument(
+        "--geo-comment",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Detect exit IP country and include flag + country name + exit IP in proxy comment",
+    )
+    parser.add_argument(
+        "--countries",
+        type=str,
+        default="",
+        help="Optional comma-separated country codes filter (e.g. US,DE,GB)",
+    )
     args = parser.parse_args()
 
     print("[1/4] Fetching configs from barry-far/V2ray-Config...")
@@ -34,7 +46,8 @@ def main() -> int:
     tested = test_with_xray(candidates, xray_bin=args.xray_bin, batch_size=args.batch_size)
     print(f"      Verified {len(tested)} working proxies.")
 
-    print("[4/4] Exporting Top 10 subscriptions, Clash YAML, JSON report, and README dashboard...")
+    country_filter = [c.strip().upper() for c in args.countries.split(",") if c.strip()] if args.countries else None
+    print("[4/4] Exporting Top 10 subscriptions, by-country feeds, Clash YAML, JSON report, and README...")
     top10 = export_all(
         out_dir=args.out_dir,
         readme_path=args.readme,
@@ -43,6 +56,8 @@ def main() -> int:
         parse_stats=parse_stats,
         tcp_reachable_count=len(candidates),
         repo_slug=args.repo,
+        geo_comment=args.geo_comment,
+        countries=country_filter,
     )
     print(f"      Done. Exported {len(top10)} top proxies to {args.out_dir}.")
     return 0

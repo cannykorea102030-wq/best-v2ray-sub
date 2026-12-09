@@ -63,7 +63,7 @@ def _check_dnsbl(ip: str) -> int:
     return hits
 
 
-def check_ip_reputation(ip: str, cache: Dict[str, IPReputation]) -> IPReputation:
+def check_ip_reputation(ip: str, cache: Dict[str, IPReputation], fallback_cc: str = "") -> IPReputation:
     """Inspect exit IP cleanliness across ipquery.io, ip-api.com, proxycheck.io, and DNSBL."""
     if ip in cache:
         return cache[ip]
@@ -109,11 +109,16 @@ def check_ip_reputation(ip: str, cache: Dict[str, IPReputation]) -> IPReputation
         rep.is_datacenter = rep.is_datacenter or bool(ia.get("hosting"))
         is_mobile = bool(ia.get("mobile"))
 
-    # 3. proxycheck.io (secondary risk + VPN/proxy check)
+    # 3. proxycheck.io (secondary risk + VPN/proxy check + geo fallback)
     pc = _fetch_json(f"https://proxycheck.io/v2/{ip}?vpn=1&asn=1&risk=1")
     if isinstance(pc, dict) and pc.get("status") == "ok":
         info = pc.get(ip) or {}
         if isinstance(info, dict):
+            if rep.country_code == "XX" and info.get("isocode"):
+                rep.country_code = str(info.get("isocode")).upper()
+                rep.country = str(info.get("country") or rep.country)
+            if rep.city == "" and info.get("city"):
+                rep.city = str(info.get("city"))
             if str(info.get("proxy", "")).lower() == "yes":
                 rep.is_proxy = True
             ptype = str(info.get("type") or "").lower()
@@ -125,6 +130,13 @@ def check_ip_reputation(ip: str, cache: Dict[str, IPReputation]) -> IPReputation
                 rep.risk_score = max(rep.risk_score, int(info.get("risk") or 0))
             except (TypeError, ValueError):
                 pass
+
+    if rep.country_code == "XX" and fallback_cc and len(fallback_cc.strip()) == 2:
+        rep.country_code = fallback_cc.strip().upper()
+    if rep.country == "The Netherlands":
+        rep.country = "Netherlands"
+    if rep.country == "Unknown" and rep.country_code != "XX":
+        rep.country = rep.country_code
 
     # 4. DNSBL spam/abuse check
     rep.dnsbl_hits = _check_dnsbl(ip)

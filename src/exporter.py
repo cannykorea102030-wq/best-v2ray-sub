@@ -27,13 +27,15 @@ def _with_remark(cfg: ProxyConfig, remark: str) -> str:
     return f"{base}#{urllib.parse.quote(remark, safe='')}"
 
 
-def _format_remark(p: TestedProxy, rank: int) -> str:
-    flag = country_flag(p.reputation.country_code)
-    cc = p.reputation.country_code or "XX"
-    return (
-        f"#{rank:02d} {flag} {cc} | {int(round(p.ping_ms))}ms | "
-        f"{p.speed_mbps:.1f}Mbps | Clean:{p.reputation.clean_score} | {p.config.protocol}"
-    )
+def _format_remark(p: TestedProxy, rank: int, geo_comment: bool = True) -> str:
+    if geo_comment:
+        flag = country_flag(p.reputation.country_code)
+        country = _clean_md(p.reputation.country or p.reputation.country_code or "Unknown", 22)
+        return (
+            f"{flag} {country} (#{rank:02d}) | IP:{p.exit_ip} | {int(round(p.ping_ms))}ms | "
+            f"{p.speed_mbps:.1f}Mbps | Clean:{p.reputation.clean_score} | {p.config.protocol}"
+        )
+    return f"#{rank:02d} | {int(round(p.ping_ms))}ms | {p.speed_mbps:.1f}Mbps | Clean:{p.reputation.clean_score} | {p.config.protocol}"
 
 
 def select_top_n(tested: List[TestedProxy], top_n: int = 10) -> List[TestedProxy]:
@@ -89,12 +91,15 @@ def _clean_md(s: str, max_len: int = 28) -> str:
     return cleaned.strip()[:max_len]
 
 
-def _proxy_to_clash_dict(p: TestedProxy, idx: int) -> Dict[str, object] | None:
+def _proxy_to_clash_dict(p: TestedProxy, idx: int, geo_comment: bool = True) -> Dict[str, object] | None:
     """Convert TestedProxy into a Clash/Mihomo compatible proxy dictionary."""
     cfg = p.config
-    flag = country_flag(p.reputation.country_code)
-    cc = p.reputation.country_code or "XX"
-    name = f"{idx:02d} {flag} {cc} {int(round(p.ping_ms))}ms Clean{p.reputation.clean_score}"
+    if geo_comment:
+        flag = country_flag(p.reputation.country_code)
+        country = _clean_md(p.reputation.country or p.reputation.country_code or "Unknown", 20)
+        name = f"{flag} {country} {idx:02d} ({int(round(p.ping_ms))}ms Clean{p.reputation.clean_score})"
+    else:
+        name = f"Proxy-{idx:02d} ({int(round(p.ping_ms))}ms Clean{p.reputation.clean_score})"
 
     if cfg.protocol == "ss":
         return {
@@ -199,10 +204,10 @@ def _proxy_to_clash_dict(p: TestedProxy, idx: int) -> Dict[str, object] | None:
     return None
 
 
-def _render_clash_yaml(proxies: List[TestedProxy]) -> str:
+def _render_clash_yaml(proxies: List[TestedProxy], geo_comment: bool = True) -> str:
     nodes: List[Dict[str, object]] = []
     for idx, p in enumerate(proxies, start=1):
-        d = _proxy_to_clash_dict(p, idx)
+        d = _proxy_to_clash_dict(p, idx, geo_comment=geo_comment)
         if d is not None:
             nodes.append(d)
 
@@ -245,10 +250,17 @@ def _render_clash_yaml(proxies: List[TestedProxy]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def _write_subscription_pair(plain_path: Path, b64_path: Path, items: List[TestedProxy], title: str, repo_slug: str) -> None:
-    uris = [_with_remark(p.config, _format_remark(p, idx)) for idx, p in enumerate(items, start=1)]
+def _write_subscription_pair(
+    plain_path: Path,
+    b64_path: Path,
+    items: List[TestedProxy],
+    title: str,
+    repo_slug: str,
+    geo_comment: bool = True,
+) -> None:
+    uris = [_with_remark(p.config, _format_remark(p, idx, geo_comment=geo_comment)) for idx, p in enumerate(items, start=1)]
     headers = _sub_headers(title, repo_slug)
-    plain_text = "\n".join(headers + uris) + ("\n" if uris else "\n")
+    plain_text = "\n".join(headers + uris) + "\n"
     plain_path.write_text(plain_text, encoding="utf-8")
 
     b64_payload = base64.b64encode("\n".join(uris).encode("utf-8")).decode("ascii")
@@ -263,27 +275,66 @@ def export_all(
     parse_stats: Dict[str, int] | None = None,
     tcp_reachable_count: int = 0,
     repo_slug: str = "",
+    geo_comment: bool = True,
+    countries: List[str] | None = None,
 ) -> List[TestedProxy]:
-    """Write all subscription files, JSON report, and live README leaderboard."""
+    """Write all subscription files, per-country/protocol lists, JSON report, and README dashboard."""
     slug = repo_slug or os.environ.get("GITHUB_REPOSITORY") or "OWNER/REPO"
     sub_dir = out_dir
     proto_dir = sub_dir / "by_protocol"
+    country_dir = sub_dir / "by_country"
     sub_dir.mkdir(parents=True, exist_ok=True)
     proto_dir.mkdir(parents=True, exist_ok=True)
+    if country_dir.exists():
+        for old_f in country_dir.glob("*.txt"):
+            old_f.unlink()
+    country_dir.mkdir(parents=True, exist_ok=True)
 
-    top10 = select_top_n(all_tested, top_n=top_n)
-    clean_top = all_tested[:100]
+    filtered = all_tested
+    if countries:
+        want = {c.strip().upper() for c in countries if c.strip()}
+        if want:
+            filtered = [p for p in all_tested if p.reputation.country_code.upper() in want]
 
-    _write_subscription_pair(sub_dir / "top10.txt", sub_dir / "top10_base64.txt", top10, "Top 10 Best Proxies", slug)
+    top10 = select_top_n(filtered, top_n=top_n)
+    clean_top = filtered[:100]
+
     _write_subscription_pair(
-        sub_dir / "clean_all.txt", sub_dir / "clean_all_base64.txt", clean_top, "All Verified Clean Proxies", slug
+        sub_dir / "top10.txt", sub_dir / "top10_base64.txt", top10, "Top 10 Best Proxies", slug, geo_comment=geo_comment
     )
-    (sub_dir / "top10_clash.yaml").write_text(_render_clash_yaml(top10), encoding="utf-8")
+    _write_subscription_pair(
+        sub_dir / "clean_all.txt",
+        sub_dir / "clean_all_base64.txt",
+        clean_top,
+        "All Verified Clean Proxies",
+        slug,
+        geo_comment=geo_comment,
+    )
+    (sub_dir / "top10_clash.yaml").write_text(_render_clash_yaml(top10, geo_comment=geo_comment), encoding="utf-8")
 
     for proto in ("vless", "vmess", "trojan", "ss"):
         proto_items = [p for p in clean_top if p.config.protocol == proto]
-        uris = [_with_remark(p.config, _format_remark(p, i)) for i, p in enumerate(proto_items, start=1)]
+        uris = [
+            _with_remark(p.config, _format_remark(p, i, geo_comment=geo_comment))
+            for i, p in enumerate(proto_items, start=1)
+        ]
         (proto_dir / f"{proto}.txt").write_text(("\n".join(uris) + "\n") if uris else "", encoding="utf-8")
+
+    # Group verified proxies by exit country code
+    by_country: Dict[str, List[TestedProxy]] = {}
+    for p in clean_top:
+        cc = (p.reputation.country_code or "XX").upper()
+        if cc != "XX":
+            by_country.setdefault(cc, []).append(p)
+    for cc, c_items in sorted(by_country.items()):
+        _write_subscription_pair(
+            country_dir / f"{cc}.txt",
+            country_dir / f"{cc}_base64.txt",
+            c_items,
+            f"Verified {cc} Proxies",
+            slug,
+            geo_comment=geo_comment,
+        )
 
     now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     report = {
@@ -335,7 +386,7 @@ def export_all(
             unlocks.append("ChatGPT")
         unlock_str = ", ".join(unlocks) if unlocks else "Basic"
         rows.append(
-            f"| {idx} | {flag} {_clean_md(p.reputation.country_code, 4)} | `{p.config.protocol}` | `{_clean_md(p.exit_ip, 45)}` | "
+            f"| {idx} | {flag} {_clean_md(p.reputation.country or p.reputation.country_code, 20)} | `{p.config.protocol}` | `{_clean_md(p.exit_ip, 45)}` | "
             f"{p.ping_ms:.0f} ms (±{p.jitter_ms:.0f}) | **{p.speed_mbps:.1f} Mbps** | "
             f"**{p.reputation.clean_score}/100** | {_clean_md(p.reputation.ip_type, 20)} | {_clean_md(p.reputation.isp, 28)} | {unlock_str} | {p.score:.1f} |"
         )
@@ -344,11 +395,15 @@ def export_all(
         if rows
         else "| - | - | - | - | - | - | - | - | No working nodes found in this run | - | - |"
     )
+    country_links = " | ".join(
+        f"[{country_flag(cc)} {cc} ({len(items)})]({f'https://raw.githubusercontent.com/{slug}/main/sub/by_country/{cc}_base64.txt'})"
+        for cc, items in sorted(by_country.items())
+    ) or "None yet"
 
     base_raw = f"https://raw.githubusercontent.com/{slug}/main/sub"
     readme_md = f"""# Best V2Ray Top-10 Subscription
 
-Automated proxy aggregator, end-to-end speed/ping tester, and IP cleanliness scorer sourced from [`barry-far/V2ray-Config`](https://github.com/barry-far/V2ray-Config) (updated **every hour** by GitHub Actions).
+Automated proxy aggregator, end-to-end speed/ping tester, and IP cleanliness scorer sourced from [`barry-far/V2ray-Config`](https://github.com/barry-far/V2ray-Config) (updated **every hour** by GitHub Actions). Every proxy comment automatically starts with the **detected exit-IP country flag, country name, and exit IP** so you know the location before connecting.
 
 - **Last Updated:** `{now_str}`
 - **Parsed Unique Configs:** `{parse_stats.get('valid', 0) if parse_stats else 0}` | **Xray Verified Working:** `{len(all_tested)}`
@@ -365,11 +420,13 @@ Automated proxy aggregator, end-to-end speed/ping tester, and IP cleanliness sco
   `{base_raw}/clean_all.txt` | `{base_raw}/clean_all_base64.txt`
 - **By Protocol:**
   [`vless`]({base_raw}/by_protocol/vless.txt) | [`vmess`]({base_raw}/by_protocol/vmess.txt) | [`trojan`]({base_raw}/by_protocol/trojan.txt) | [`ss`]({base_raw}/by_protocol/ss.txt)
+- **By Exit Country (Base64):**
+  {country_links}
 
 ## Top 10 Live Proxies
 
 | # | Country | Protocol | Exit IP | Ping (Jitter) | Download Speed | IP Clean | IP Type | ISP | Unlocks | Score |
-|---:|:---:|:---:|---|---:|---:|---:|---|---|---|---:|
+|---:|:---|:---:|---|---:|---:|---:|---|---|---|---:|
 {table_md}
 
 ## How Ranking & IP Cleanliness Work
@@ -377,7 +434,7 @@ Automated proxy aggregator, end-to-end speed/ping tester, and IP cleanliness sco
 1. **Fetch & Deduplicate:** Pulls `vless`, `vmess`, `trojan`, and `ss` configs from `barry-far/V2ray-Config`, filters invalid/private/unsupported entries, and deduplicates.
 2. **Stage 1 (Async TCP Filter):** Concurrently probes TCP reachability and keeps the fastest diverse candidates across protocols.
 3. **Stage 2 (Real Xray-core Verification):** Routes real HTTPS traffic through each proxy via local SOCKS5 ports to measure **3-sample median ping & jitter**, **download speed (Mbps)**, **exit IP**, and **Google / YouTube / ChatGPT** reachability.
-4. **IP Cleanliness (0–100):** Scores each unique exit IP using `ipquery.io`, `ip-api.com`, `proxycheck.io`, and DNSBL (`bl.spamcop.net`, `b.barracudacentral.org`) to penalize proxies flagged as Tor, abuser, DNSBL-listed, public proxy/VPN, or high fraud-risk.
+4. **Exit-IP Country Flag & Cleanliness (0–100):** Detects each proxy's actual exit IP country (`api.ipquery.io`, `ip-api.com`, `proxycheck.io`, Cloudflare trace fallback, plus `bl.spamcop.net` & `b.barracudacentral.org`), prefixes every proxy comment with its country flag + name + exit IP (`--geo-comment` option), and exports per-country feeds under `sub/by_country/`.
 5. **Top 10 Selection:** Picks the top 10 distinct exit IPs ranked by Speed (40%), Ping/Jitter (30%), IP Cleanliness (25%), and Unlocks (5%).
 """
     readme_path.write_text(readme_md, encoding="utf-8")

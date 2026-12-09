@@ -4,6 +4,22 @@ on:
   schedule:
     - cron: "0 * * * *"
   workflow_dispatch:
+    inputs:
+      geo_comment:
+        description: "Detect exit IP country and include country flag + name + exit IP in proxy comment"
+        type: boolean
+        required: false
+        default: true
+      countries:
+        description: "Optional comma-separated country codes (e.g. US,DE,GB) - blank for all"
+        type: string
+        required: false
+        default: ""
+      top_n:
+        description: "Number of top proxies to include in top10 subscription"
+        type: string
+        required: false
+        default: "10"
 
 permissions: {}
 
@@ -38,14 +54,25 @@ jobs:
           /tmp/xray/xray version
 
       - name: Fetch, benchmark, and score Top 10 proxies
+        env:
+          INPUT_GEO: ${{ github.event.inputs.geo_comment }}
+          INPUT_COUNTRIES: ${{ github.event.inputs.countries }}
+          INPUT_TOP_N: ${{ github.event.inputs.top_n }}
         run: |
+          GEO_FLAG="--geo-comment"
+          if [ "${INPUT_GEO}" = "false" ]; then
+            GEO_FLAG="--no-geo-comment"
+          fi
+          TOP_N="${INPUT_TOP_N:-10}"
           python3 -m src.main \
             --xray-bin /tmp/xray/xray \
             --max-probe 4500 \
             --max-candidates 225 \
-            --top-n 10 \
+            --top-n "${TOP_N}" \
             --batch-size 25 \
-            --repo "${{ github.repository }}"
+            --repo "${{ github.repository }}" \
+            ${GEO_FLAG} \
+            --countries "${INPUT_COUNTRIES}"
 
       - name: Commit and push updated subscriptions
         run: |

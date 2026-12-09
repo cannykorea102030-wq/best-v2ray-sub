@@ -284,9 +284,10 @@ def test_with_xray(
 
     # Check IP cleanliness concurrently across unique exit IPs
     ip_cache: Dict[str, IPReputation] = {}
+    cf_loc_map = {str(r["exit_ip"]): str(r.get("cf_loc") or "") for r in raw_results if r.get("cf_loc")}
     unique_ips = sorted({str(r["exit_ip"]) for r in raw_results})
     with ThreadPoolExecutor(max_workers=4) as pool:
-        ip_futs = {pool.submit(check_ip_reputation, ip, {}): ip for ip in unique_ips}
+        ip_futs = {pool.submit(check_ip_reputation, ip, {}, cf_loc_map.get(ip, "")): ip for ip in unique_ips}
         for fut in as_completed(ip_futs):
             rep = fut.result()
             ip_cache[rep.ip] = rep
