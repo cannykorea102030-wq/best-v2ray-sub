@@ -3,28 +3,28 @@ allow-lan: false
 mode: rule
 log-level: warning
 proxies:
-  - {"name": "01 🇩🇪 DE 39ms Clean28", "type": "ss", "server": "185.176.204.18", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
-  - {"name": "02 🇨🇭 CH 62ms Clean28", "type": "ss", "server": "186.190.215.251", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
-  - {"name": "03 🇨🇭 CH 65ms Clean28", "type": "ss", "server": "23.166.88.189", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
-  - {"name": "04 🇳🇱 NL 70ms Clean28", "type": "ss", "server": "82.38.31.200", "port": 8080, "cipher": "chacha20-ietf-poly1305", "password": "k1dBOmOB4oqi7Ump37a1bQ", "udp": true}
-  - {"name": "05 🇳🇱 NL 70ms Clean28", "type": "ss", "server": "82.38.31.220", "port": 8080, "cipher": "chacha20-ietf-poly1305", "password": "k1dBOmOB4oqi7Ump37a1bQ", "udp": true}
-  - {"name": "06 🇳🇱 NL 73ms Clean28", "type": "ss", "server": "82.38.31.191", "port": 8080, "cipher": "chacha20-ietf-poly1305", "password": "k1dBOmOB4oqi7Ump37a1bQ", "udp": true}
-  - {"name": "07 🇩🇪 DE 98ms Clean28", "type": "ss", "server": "8.209.110.244", "port": 443, "cipher": "2022-blake3-chacha20-poly1305", "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=", "udp": true}
-  - {"name": "08 🇳🇱 NL 148ms Clean28", "type": "ss", "server": "82.38.31.207", "port": 8080, "cipher": "chacha20-ietf-poly1305", "password": "k1dBOmOB4oqi7Ump37a1bQ", "udp": true}
-  - {"name": "09 🇩🇪 DE 94ms Clean28", "type": "ss", "server": "47.245.170.82", "port": 443, "cipher": "2022-blake3-chacha20-poly1305", "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=", "udp": true}
-  - {"name": "10 🇬🇧 GB 1945ms Clean28", "type": "vmess", "server": "57.129.132.223", "port": 80, "uuid": "a25cbf11-2908-4a1b-a3a8-9a571777dca3", "alterId": 0, "cipher": "auto", "tls": false, "skip-cert-verify": true, "network": "ws", "ws-opts": {"path": "/vmess/?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET", "headers": {"Host": "google.com"}}}
+  - {"name": "01 🇺🇸 US 35ms Clean56", "type": "ss", "server": "67.220.73.178", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
+  - {"name": "02 🇺🇸 US 30ms Clean56", "type": "ss", "server": "216.106.178.169", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
+  - {"name": "03 🇺🇸 US 31ms Clean51", "type": "ss", "server": "38.128.66.32", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
+  - {"name": "04 🇺🇸 US 66ms Clean56", "type": "ss", "server": "185.230.230.18", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
+  - {"name": "05 🇺🇸 US 72ms Clean56", "type": "ss", "server": "45.86.51.18", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
+  - {"name": "06 🇺🇸 US 66ms Clean56", "type": "ss", "server": "38.107.226.140", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
+  - {"name": "07 🇺🇸 US 94ms Clean56", "type": "ss", "server": "135.148.42.13", "port": 8388, "cipher": "aes-256-gcm", "password": "itzvpn@321", "udp": true}
+  - {"name": "08 🇺🇸 US 108ms Clean56", "type": "ss", "server": "108.181.88.2", "port": 443, "cipher": "chacha20-ietf-poly1305", "password": "6yzcGxLalx0T", "udp": true}
+  - {"name": "09 🇺🇸 US 104ms Clean56", "type": "ss", "server": "200.102.179.179", "port": 8388, "cipher": "aes-256-gcm", "password": "itzvpn@321", "udp": true}
+  - {"name": "10 🇺🇸 US 105ms Clean56", "type": "ss", "server": "138.197.89.234", "port": 28960, "cipher": "chacha20-ietf-poly1305", "password": "DZRy4Q3QH0jUGfKFl2jDCZ", "udp": true}
 proxy-groups:
   - name: "SELECT"
     type: select
-    proxies: ["AUTO-BEST", "FALLBACK", "01 🇩🇪 DE 39ms Clean28", "02 🇨🇭 CH 62ms Clean28", "03 🇨🇭 CH 65ms Clean28", "04 🇳🇱 NL 70ms Clean28", "05 🇳🇱 NL 70ms Clean28", "06 🇳🇱 NL 73ms Clean28", "07 🇩🇪 DE 98ms Clean28", "08 🇳🇱 NL 148ms Clean28", "09 🇩🇪 DE 94ms Clean28", "10 🇬🇧 GB 1945ms Clean28"]
+    proxies: ["AUTO-BEST", "FALLBACK", "01 🇺🇸 US 35ms Clean56", "02 🇺🇸 US 30ms Clean56", "03 🇺🇸 US 31ms Clean51", "04 🇺🇸 US 66ms Clean56", "05 🇺🇸 US 72ms Clean56", "06 🇺🇸 US 66ms Clean56", "07 🇺🇸 US 94ms Clean56", "08 🇺🇸 US 108ms Clean56", "09 🇺🇸 US 104ms Clean56", "10 🇺🇸 US 105ms Clean56"]
   - name: "AUTO-BEST"
     type: url-test
-    proxies: ["01 🇩🇪 DE 39ms Clean28", "02 🇨🇭 CH 62ms Clean28", "03 🇨🇭 CH 65ms Clean28", "04 🇳🇱 NL 70ms Clean28", "05 🇳🇱 NL 70ms Clean28", "06 🇳🇱 NL 73ms Clean28", "07 🇩🇪 DE 98ms Clean28", "08 🇳🇱 NL 148ms Clean28", "09 🇩🇪 DE 94ms Clean28", "10 🇬🇧 GB 1945ms Clean28"]
+    proxies: ["01 🇺🇸 US 35ms Clean56", "02 🇺🇸 US 30ms Clean56", "03 🇺🇸 US 31ms Clean51", "04 🇺🇸 US 66ms Clean56", "05 🇺🇸 US 72ms Clean56", "06 🇺🇸 US 66ms Clean56", "07 🇺🇸 US 94ms Clean56", "08 🇺🇸 US 108ms Clean56", "09 🇺🇸 US 104ms Clean56", "10 🇺🇸 US 105ms Clean56"]
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
   - name: "FALLBACK"
     type: fallback
-    proxies: ["01 🇩🇪 DE 39ms Clean28", "02 🇨🇭 CH 62ms Clean28", "03 🇨🇭 CH 65ms Clean28", "04 🇳🇱 NL 70ms Clean28", "05 🇳🇱 NL 70ms Clean28", "06 🇳🇱 NL 73ms Clean28", "07 🇩🇪 DE 98ms Clean28", "08 🇳🇱 NL 148ms Clean28", "09 🇩🇪 DE 94ms Clean28", "10 🇬🇧 GB 1945ms Clean28"]
+    proxies: ["01 🇺🇸 US 35ms Clean56", "02 🇺🇸 US 30ms Clean56", "03 🇺🇸 US 31ms Clean51", "04 🇺🇸 US 66ms Clean56", "05 🇺🇸 US 72ms Clean56", "06 🇺🇸 US 66ms Clean56", "07 🇺🇸 US 94ms Clean56", "08 🇺🇸 US 108ms Clean56", "09 🇺🇸 US 104ms Clean56", "10 🇺🇸 US 105ms Clean56"]
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
 rules:

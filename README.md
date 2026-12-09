@@ -1,37 +1,37 @@
 # Best V2Ray Top-10 Subscription
 
-Automated proxy aggregator, end-to-end speed/ping tester, and IP cleanliness scorer sourced from [`barry-far/V2ray-Config`](https://github.com/barry-far/V2ray-Config).
+Automated proxy aggregator, end-to-end speed/ping tester, and IP cleanliness scorer sourced from [`barry-far/V2ray-Config`](https://github.com/barry-far/V2ray-Config) (updated **every hour** by GitHub Actions).
 
-- **Last Updated:** `2026-12-09 10:43 UTC`
-- **Parsed Unique Configs:** `4059` | **Xray Verified Working:** `10`
+- **Last Updated:** `2026-12-09 14:56 UTC`
+- **Parsed Unique Configs:** `4059` | **Xray Verified Working:** `47`
 
 ## Subscription Links
 
 - **Top 10 (Base64 — recommended for v2rayN / v2rayNG / Hiddify / Shadowrocket / v2rayA):**
-  `https://raw.githubusercontent.com/OWNER/REPO/main/sub/top10_base64.txt`
+  `https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/top10_base64.txt`
 - **Top 10 (Plain URIs):**
-  `https://raw.githubusercontent.com/OWNER/REPO/main/sub/top10.txt`
+  `https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/top10.txt`
 - **Top 10 (Clash / Mihomo YAML):**
-  `https://raw.githubusercontent.com/OWNER/REPO/main/sub/top10_clash.yaml`
+  `https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/top10_clash.yaml`
 - **All Verified Clean Proxies (Plain / Base64):**
-  `https://raw.githubusercontent.com/OWNER/REPO/main/sub/clean_all.txt` | `https://raw.githubusercontent.com/OWNER/REPO/main/sub/clean_all_base64.txt`
+  `https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/clean_all.txt` | `https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/clean_all_base64.txt`
 - **By Protocol:**
-  [`vless`](https://raw.githubusercontent.com/OWNER/REPO/main/sub/by_protocol/vless.txt) | [`vmess`](https://raw.githubusercontent.com/OWNER/REPO/main/sub/by_protocol/vmess.txt) | [`trojan`](https://raw.githubusercontent.com/OWNER/REPO/main/sub/by_protocol/trojan.txt) | [`ss`](https://raw.githubusercontent.com/OWNER/REPO/main/sub/by_protocol/ss.txt)
+  [`vless`](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_protocol/vless.txt) | [`vmess`](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_protocol/vmess.txt) | [`trojan`](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_protocol/trojan.txt) | [`ss`](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_protocol/ss.txt)
 
 ## Top 10 Live Proxies
 
 | # | Country | Protocol | Exit IP | Ping (Jitter) | Download Speed | IP Clean | IP Type | ISP | Unlocks | Score |
 |---:|:---:|:---:|---|---:|---:|---:|---|---|---|---:|
-| 1 | 🇩🇪 DE | `ss` | `185.176.204.142` | 39 ms (±5) | **158.8 Mbps** | **28/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 79.2 |
-| 2 | 🇨🇭 CH | `ss` | `186.190.215.251` | 62 ms (±10) | **79.0 Mbps** | **28/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 77.5 |
-| 3 | 🇨🇭 CH | `ss` | `23.166.88.189` | 65 ms (±6) | **72.0 Mbps** | **28/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 77.4 |
-| 4 | 🇳🇱 NL | `ss` | `193.29.139.169` | 70 ms (±10) | **81.4 Mbps** | **28/100** | Proxy/VPN | Greenhost BV | Google, YouTube, ChatGPT | 76.9 |
-| 5 | 🇳🇱 NL | `ss` | `193.29.139.132` | 70 ms (±14) | **61.9 Mbps** | **28/100** | Proxy/VPN | Greenhost BV | Google, YouTube, ChatGPT | 76.7 |
-| 6 | 🇳🇱 NL | `ss` | `193.29.139.198` | 73 ms (±16) | **77.9 Mbps** | **28/100** | Proxy/VPN | Greenhost BV | Google, YouTube, ChatGPT | 76.5 |
-| 7 | 🇩🇪 DE | `ss` | `163.123.193.7` | 98 ms (±81) | **56.1 Mbps** | **28/100** | Proxy/VPN | AGX Management Consultancy - | Google, YouTube, ChatGPT | 72.2 |
-| 8 | 🇳🇱 NL | `ss` | `193.29.139.161` | 148 ms (±212) | **45.1 Mbps** | **28/100** | Proxy/VPN | Greenhost BV | Google, YouTube, ChatGPT | 59.7 |
-| 9 | 🇩🇪 DE | `ss` | `163.123.193.9` | 94 ms (±34) | **0.5 Mbps** | **28/100** | Proxy/VPN | AGX Management Consultancy - | Google, YouTube, ChatGPT | 34.8 |
-| 10 | 🇬🇧 GB | `vmess` | `57.129.132.223` | 1945 ms (±2026) | **7.4 Mbps** | **28/100** | Proxy/VPN | OVH SAS | Google, YouTube, ChatGPT | 17.9 |
+| 1 | 🇺🇸 US | `ss` | `67.220.73.178` | 35 ms (±14) | **149.8 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 86.1 |
+| 2 | 🇺🇸 US | `ss` | `216.106.178.169` | 30 ms (±22) | **65.0 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 86.1 |
+| 3 | 🇺🇸 US | `ss` | `38.128.66.32` | 31 ms (±1) | **181.9 Mbps** | **51/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 85.7 |
+| 4 | 🇺🇸 US | `ss` | `185.230.230.142` | 66 ms (±16) | **50.1 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 84.0 |
+| 5 | 🇺🇸 US | `ss` | `45.86.51.142` | 72 ms (±11) | **94.5 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 83.8 |
+| 6 | 🇺🇸 US | `ss` | `38.107.226.140` | 66 ms (±23) | **68.6 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 83.7 |
+| 7 | 🇺🇸 US | `ss` | `135.148.42.13` | 94 ms (±3) | **71.1 Mbps** | **56/100** | Proxy/VPN | OVH SAS | Google, YouTube, ChatGPT | 82.6 |
+| 8 | 🇺🇸 US | `ss` | `199.71.214.201` | 108 ms (±5) | **55.8 Mbps** | **56/100** | Proxy/VPN | Psychz Networks | Google, YouTube, ChatGPT | 81.6 |
+| 9 | 🇺🇸 US | `ss` | `200.102.179.179` | 104 ms (±12) | **64.0 Mbps** | **56/100** | Proxy/VPN | WEDEPLOY SAS | Google, YouTube, ChatGPT | 81.5 |
+| 10 | 🇺🇸 US | `ss` | `2604:a880:800:14:0:2:69c9:4000` | 105 ms (±28) | **65.6 Mbps** | **56/100** | Proxy/VPN | DigitalOcean, LLC | Google, YouTube, ChatGPT | 80.9 |
 
 ## How Ranking & IP Cleanliness Work
 
