@@ -342,7 +342,7 @@ def export_all(
     base_raw = f"https://raw.githubusercontent.com/{slug}/main/sub"
     readme_md = f"""# Best V2Ray Top-10 Subscription
 
-Automated proxy aggregator, end-to-end speed/ping tester, and IP cleanliness scorer sourced from [`barry-far/V2ray-Config`](https://github.com/barry-far/V2ray-Config).
+Automated proxy aggregator, end-to-end speed/ping tester, and IP cleanliness scorer sourced from [`barry-far/V2ray-Config`](https://github.com/barry-far/V2ray-Config) (updated **every hour** by GitHub Actions).
 
 - **Last Updated:** `{now_str}`
 - **Parsed Unique Configs:** `{parse_stats.get('valid', 0) if parse_stats else 0}` | **Xray Verified Working:** `{len(all_tested)}`

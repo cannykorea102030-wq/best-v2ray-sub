@@ -129,7 +129,7 @@ def check_ip_reputation(ip: str, cache: Dict[str, IPReputation]) -> IPReputation
     # 4. DNSBL spam/abuse check
     rep.dnsbl_hits = _check_dnsbl(ip)
 
-    # Calculate 0-100 Cleanliness Score (higher = cleaner IP)
+    # Calculate 0-100 Cleanliness Score (higher = cleaner IP, avoiding double-counting proxy risk)
     score = 100.0
     if rep.is_tor:
         score -= 40
@@ -137,13 +137,11 @@ def check_ip_reputation(ip: str, cache: Dict[str, IPReputation]) -> IPReputation
         score -= 30
     if rep.dnsbl_hits > 0:
         score -= 20 * rep.dnsbl_hits
-    if rep.is_proxy:
-        score -= 22
-    if rep.is_vpn:
-        score -= 15
+    if rep.is_proxy or rep.is_vpn:
+        score -= 18
     if rep.is_datacenter:
-        score -= 12
-    score -= min(35.0, rep.risk_score * 0.35)
+        score -= 10
+    score -= min(25.0, rep.risk_score * 0.25)
     if is_mobile and not rep.is_proxy and not rep.is_datacenter:
         score += 5
 
