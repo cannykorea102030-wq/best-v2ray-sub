@@ -1,9 +1,9 @@
 # Best V2Ray Top-10 Subscription
 
-Automated proxy aggregator, end-to-end speed/ping tester, and IP cleanliness scorer sourced from [`barry-far/V2ray-Config`](https://github.com/barry-far/V2ray-Config) (updated **every hour** by GitHub Actions).
+Automated proxy aggregator, end-to-end speed/ping tester, and IP cleanliness scorer sourced from [`barry-far/V2ray-Config`](https://github.com/barry-far/V2ray-Config) (updated **every hour** by GitHub Actions). Every proxy comment automatically starts with the **detected exit-IP country flag, country name, and exit IP** so you know the location before connecting.
 
-- **Last Updated:** `2026-12-09 15:12 UTC`
-- **Parsed Unique Configs:** `4059` | **Xray Verified Working:** `77`
+- **Last Updated:** `2026-12-09 15:29 UTC`
+- **Parsed Unique Configs:** `4059` | **Xray Verified Working:** `79`
 
 ## Subscription Links
 
@@ -17,26 +17,28 @@ Automated proxy aggregator, end-to-end speed/ping tester, and IP cleanliness sco
   `https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/clean_all.txt` | `https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/clean_all_base64.txt`
 - **By Protocol:**
   [`vless`](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_protocol/vless.txt) | [`vmess`](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_protocol/vmess.txt) | [`trojan`](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_protocol/trojan.txt) | [`ss`](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_protocol/ss.txt)
+- **By Exit Country (Base64):**
+  [🇨🇦 CA (11)](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_country/CA_base64.txt) | [🇩🇪 DE (4)](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_country/DE_base64.txt) | [🇺🇸 US (64)](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_country/US_base64.txt)
 
 ## Top 10 Live Proxies
 
 | # | Country | Protocol | Exit IP | Ping (Jitter) | Download Speed | IP Clean | IP Type | ISP | Unlocks | Score |
-|---:|:---:|:---:|---|---:|---:|---:|---|---|---|---:|
-| 1 | 🇺🇸 US | `ss` | `45.86.51.142` | 42 ms (±42) | **205.2 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 84.5 |
-| 2 | 🇺🇸 US | `ss` | `185.230.230.142` | 36 ms (±61) | **210.4 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 84.2 |
-| 3 | 🇺🇸 US | `vmess` | `172.111.38.246` | 65 ms (±28) | **107.1 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 83.6 |
-| 4 | 🇺🇸 US | `ss` | `200.102.179.179` | 68 ms (±36) | **89.6 Mbps** | **56/100** | Proxy/VPN | WEDEPLOY SAS | Google, YouTube, ChatGPT | 83.0 |
-| 5 | 🇺🇸 US | `vmess` | `67.220.95.3` | 62 ms (±52) | **90.2 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 82.8 |
-| 6 | 🇺🇸 US | `ss` | `135.148.42.13` | 92 ms (±6) | **125.3 Mbps** | **56/100** | Proxy/VPN | OVH SAS | Google, YouTube, ChatGPT | 82.6 |
-| 7 | 🇺🇸 US | `vmess` | `67.220.95.49` | 62 ms (±56) | **142.5 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 82.6 |
-| 8 | 🇺🇸 US | `ss` | `193.151.160.142` | 95 ms (±6) | **58.5 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 82.4 |
-| 9 | 🇺🇸 US | `ss` | `185.215.132.142` | 100 ms (±17) | **77.0 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 81.7 |
-| 10 | 🇺🇸 US | `ss` | `38.121.43.231` | 111 ms (±4) | **78.8 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 81.5 |
+|---:|:---|:---:|---|---:|---:|---:|---|---|---|---:|
+| 1 | 🇺🇸 United States | `ss` | `185.230.230.142` | 31 ms (±41) | **227.9 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 85.3 |
+| 2 | 🇺🇸 United States | `vmess` | `67.220.95.3` | 36 ms (±43) | **122.3 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 84.9 |
+| 3 | 🇺🇸 United States | `ss` | `45.86.51.142` | 28 ms (±65) | **262.5 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 84.6 |
+| 4 | 🇺🇸 United States | `vmess` | `67.220.95.49` | 42 ms (±57) | **153.2 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 83.9 |
+| 5 | 🇺🇸 United States | `vmess` | `38.107.226.5` | 51 ms (±48) | **62.0 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 83.7 |
+| 6 | 🇺🇸 United States | `ss` | `193.151.160.142` | 83 ms (±13) | **51.3 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 82.9 |
+| 7 | 🇺🇸 United States | `ss` | `193.151.160.133` | 83 ms (±19) | **53.9 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 82.7 |
+| 8 | 🇺🇸 United States | `ss` | `193.151.163.142` | 77 ms (±30) | **114.8 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 82.7 |
+| 9 | 🇺🇸 United States | `ss` | `135.148.42.13` | 67 ms (±50) | **157.1 Mbps** | **56/100** | Proxy/VPN | OVH SAS | Google, YouTube, ChatGPT | 82.5 |
+| 10 | 🇨🇦 Canada | `ss` | `192.99.151.230` | 88 ms (±29) | **64.5 Mbps** | **56/100** | Proxy/VPN | OVH SAS | Google, YouTube, ChatGPT | 82.0 |
 
 ## How Ranking & IP Cleanliness Work
 
 1. **Fetch & Deduplicate:** Pulls `vless`, `vmess`, `trojan`, and `ss` configs from `barry-far/V2ray-Config`, filters invalid/private/unsupported entries, and deduplicates.
 2. **Stage 1 (Async TCP Filter):** Concurrently probes TCP reachability and keeps the fastest diverse candidates across protocols.
 3. **Stage 2 (Real Xray-core Verification):** Routes real HTTPS traffic through each proxy via local SOCKS5 ports to measure **3-sample median ping & jitter**, **download speed (Mbps)**, **exit IP**, and **Google / YouTube / ChatGPT** reachability.
-4. **IP Cleanliness (0–100):** Scores each unique exit IP using `ipquery.io`, `ip-api.com`, `proxycheck.io`, and DNSBL (`bl.spamcop.net`, `b.barracudacentral.org`) to penalize proxies flagged as Tor, abuser, DNSBL-listed, public proxy/VPN, or high fraud-risk.
+4. **Exit-IP Country Flag & Cleanliness (0–100):** Detects each proxy's actual exit IP country (`api.ipquery.io`, `ip-api.com`, `proxycheck.io`, Cloudflare trace fallback, plus `bl.spamcop.net` & `b.barracudacentral.org`), prefixes every proxy comment with its country flag + name + exit IP (`--geo-comment` option), and exports per-country feeds under `sub/by_country/`.
 5. **Top 10 Selection:** Picks the top 10 distinct exit IPs ranked by Speed (40%), Ping/Jitter (30%), IP Cleanliness (25%), and Unlocks (5%).
