@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.log
+.venv/
+venv/
+xray_bin/
+.DS_Store

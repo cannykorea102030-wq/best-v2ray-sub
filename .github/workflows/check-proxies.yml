@@ -1,0 +1,54 @@
+name: Check & Update Top 10 Proxies
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-subscriptions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Xray-core
+        run: |
+          mkdir -p /tmp/xray
+          curl -fsSL -o /tmp/xray/Xray-linux-64.zip \
+            "https://github.com/XTLS/Xray-core/releases/latest/download/Xray-linux-64.zip"
+          unzip -q /tmp/xray/Xray-linux-64.zip -d /tmp/xray
+          chmod +x /tmp/xray/xray
+          /tmp/xray/xray version
+
+      - name: Fetch, benchmark, and score Top 10 proxies
+        run: |
+          python3 -m src.main \
+            --xray-bin /tmp/xray/xray \
+            --max-probe 4500 \
+            --max-candidates 225 \
+            --top-n 10 \
+            --batch-size 25 \
+            --repo "${{ github.repository }}"
+
+      - name: Commit and push updated subscriptions
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sub/ README.md
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: update top 10 tested proxies ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          git push
