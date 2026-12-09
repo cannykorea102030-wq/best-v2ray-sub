@@ -1,5 +1,0 @@
-#profile-title: base64:VmVyaWZpZWQgSlAgUHJveGllcw==
-#profile-update-interval: 1
-#subscription-userinfo: upload=0; download=0; total=10737418240000000; expire=2546249531
-#profile-web-page-url: https://github.com/cannykorea102030-wq/best-v2ray-sub
-vless://8344360f-0349-4784-a19f-33fd92e89389@104.19.28.32:443?mode=gun&security=tls&encryption=none&insecure=0&fp=chrome&type=grpc&serviceName=v3-direct&allowInsecure=0&sni=sync.2ml.bid#%F0%9F%87%AF%F0%9F%87%B5%20Japan%20%28%2301%29%20%7C%20IP%3A2603%3Ac021%3A8020%3Acbcd%3A0%3Ad5e5%3A74d6%3A72b8%20%7C%202989ms%20%7C%208.4Mbps%20%7C%20Clean%3A56%20%7C%20vless
