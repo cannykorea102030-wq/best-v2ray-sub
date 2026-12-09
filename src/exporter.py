@@ -83,6 +83,12 @@ def _yaml_str(s: str) -> str:
     return json.dumps(str(s), ensure_ascii=False)
 
 
+def _clean_md(s: str, max_len: int = 28) -> str:
+    """Sanitize untrusted strings from external APIs before placing in Markdown tables."""
+    cleaned = "".join(ch for ch in str(s) if ch.isprintable() and ch not in "|`[]\r\n")
+    return cleaned.strip()[:max_len]
+
+
 def _proxy_to_clash_dict(p: TestedProxy, idx: int) -> Dict[str, object] | None:
     """Convert TestedProxy into a Clash/Mihomo compatible proxy dictionary."""
     cfg = p.config
@@ -115,7 +121,7 @@ def _proxy_to_clash_dict(p: TestedProxy, idx: int) -> Dict[str, object] | None:
             "alterId": int(d.get("aid") or 0),
             "cipher": str(d.get("scy") or "auto"),
             "tls": str(d.get("tls") or "").lower() == "tls",
-            "skip-cert-verify": True,
+            "skip-cert-verify": False,
             "network": net,
         }
         if d.get("sni"):
@@ -140,7 +146,7 @@ def _proxy_to_clash_dict(p: TestedProxy, idx: int) -> Dict[str, object] | None:
             "server": cfg.host,
             "port": cfg.port,
             "password": cfg.params["password"],
-            "skip-cert-verify": True,
+            "skip-cert-verify": False,
             "network": net,
         }
         if q.get("sni"):
@@ -167,7 +173,7 @@ def _proxy_to_clash_dict(p: TestedProxy, idx: int) -> Dict[str, object] | None:
             "port": cfg.port,
             "uuid": cfg.params["id"],
             "tls": sec in {"tls", "reality"},
-            "skip-cert-verify": True,
+            "skip-cert-verify": False,
             "network": net,
         }
         if q.get("flow"):
@@ -329,9 +335,9 @@ def export_all(
             unlocks.append("ChatGPT")
         unlock_str = ", ".join(unlocks) if unlocks else "Basic"
         rows.append(
-            f"| {idx} | {flag} {p.reputation.country_code} | `{p.config.protocol}` | `{p.exit_ip}` | "
+            f"| {idx} | {flag} {_clean_md(p.reputation.country_code, 4)} | `{p.config.protocol}` | `{_clean_md(p.exit_ip, 45)}` | "
             f"{p.ping_ms:.0f} ms (±{p.jitter_ms:.0f}) | **{p.speed_mbps:.1f} Mbps** | "
-            f"**{p.reputation.clean_score}/100** | {p.reputation.ip_type} | {p.reputation.isp[:28]} | {unlock_str} | {p.score:.1f} |"
+            f"**{p.reputation.clean_score}/100** | {_clean_md(p.reputation.ip_type, 20)} | {_clean_md(p.reputation.isp, 28)} | {unlock_str} | {p.score:.1f} |"
         )
     table_md = (
         "\n".join(rows)

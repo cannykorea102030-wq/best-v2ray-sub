@@ -21,7 +21,7 @@ def _build_stream_settings(
     service_name: str = "",
     mode: str = "",
     header_type: str = "",
-    insecure: bool = True,
+    insecure: bool = False,
 ) -> Optional[Dict[str, Any]]:
     net_norm = (net or "tcp").lower()
     if net_norm in {"raw"}:
