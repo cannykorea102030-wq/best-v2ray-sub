@@ -2,5 +2,5 @@
 #profile-update-interval: 1
 #subscription-userinfo: upload=0; download=0; total=10737418240000000; expire=2546249531
 #profile-web-page-url: https://github.com/cannykorea102030-wq/best-v2ray-sub
-trojan://h8dhLh-35rDZgGLgWpDQsZXQ1FUR0vHR@151.115.101.137:443?type=tcp&security=tls&sni=static.24ip.me#%F0%9F%87%B5%F0%9F%87%B1%20Poland%20%28%2301%29%20%7C%20IP%3A151.115.101.141%20%7C%20905ms%20%7C%209.0Mbps%20%7C%20Clean%3A56%20%7C%20trojan
-trojan://B-70cy1QP1N_4kLM9gmHoJH6_9Ab4dmg@151.115.101.137:443?security=tls&sni=static.24ip.me&alpn=h2,http/1.1&fp=chrome#%F0%9F%87%B5%F0%9F%87%B1%20Poland%20%28%2302%29%20%7C%20IP%3A151.115.101.141%20%7C%20873ms%20%7C%207.4Mbps%20%7C%20Clean%3A56%20%7C%20trojan
+trojan://B-70cy1QP1N_4kLM9gmHoJH6_9Ab4dmg@151.115.101.137:443?security=tls&sni=static.24ip.me&alpn=h2,http/1.1&fp=chrome#%F0%9F%87%B5%F0%9F%87%B1%20Poland%20%28%2301%29%20%7C%20IP%3A151.115.101.141%20%7C%20913ms%20%7C%2010.4Mbps%20%7C%20Clean%3A56%20%7C%20trojan
+trojan://h8dhLh-35rDZgGLgWpDQsZXQ1FUR0vHR@151.115.101.137:443?type=tcp&security=tls&sni=static.24ip.me#%F0%9F%87%B5%F0%9F%87%B1%20Poland%20%28%2302%29%20%7C%20IP%3A151.115.101.141%20%7C%20870ms%20%7C%2010.3Mbps%20%7C%20Clean%3A56%20%7C%20trojan
