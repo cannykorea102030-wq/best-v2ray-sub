@@ -3,19 +3,22 @@
 from __future__ import annotations
 
 import asyncio
+import ipaddress
 import json
 import random
 import shutil
+import socket
 import statistics
 import subprocess
 import tempfile
 import time
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 
-from .ip_check import IPReputation, check_ip_reputation
+from .ip_check import IPReputation, check_ip_reputation, eu_lux_distance_km
 from .parser import ProxyConfig
 from .xray_config import build_xray_batch_config
 
@@ -66,13 +69,124 @@ async def _tcp_filter_async(configs: List[ProxyConfig], concurrency: int = 250, 
     return results
 
 
+def _pick_diverse_by_protocol(
+    items: List[Tuple[ProxyConfig, float]],
+    limit: int,
+    exclude_keys: Optional[Set[str]] = None,
+) -> List[Tuple[ProxyConfig, float]]:
+    """Round-robin pick across protocols while keeping list priority order."""
+    if limit <= 0:
+        return []
+    seen = exclude_keys if exclude_keys is not None else set()
+    by_proto_ok: Dict[str, List[Tuple[ProxyConfig, float]]] = {}
+    for cfg, ms in items:
+        if cfg.dedup_key not in seen:
+            by_proto_ok.setdefault(cfg.protocol, []).append((cfg, ms))
+
+    selected: List[Tuple[ProxyConfig, float]] = []
+    idx = 0
+    while len(selected) < limit:
+        added = False
+        for proto in ("vless", "vmess", "trojan", "ss"):
+            plist = by_proto_ok.get(proto, [])
+            if idx < len(plist):
+                item = plist[idx]
+                selected.append(item)
+                seen.add(item[0].dedup_key)
+                added = True
+                if len(selected) >= limit:
+                    break
+        if not added:
+            break
+        idx += 1
+    return selected
+
+
+def _eu_ring(cc: str) -> int:
+    d = eu_lux_distance_km(cc)
+    if d is None:
+        return 99
+    if d <= 50:
+        return 0  # Luxembourg
+    if d <= 350:
+        return 1  # Immediate neighbors & BE/DE/FR/CH/NL
+    if d <= 950:
+        return 2  # Western & Central Europe (GB/IT/CZ/AT/DK/PL/IE)
+    return 3
+
+
+def _lookup_host_countries(reachable: List[Tuple[ProxyConfig, float]]) -> Dict[str, str]:
+    """Resolve reachable proxy hosts and batch-query country codes by IPv4 /24 prefix."""
+    hosts_order: List[str] = []
+    seen_hosts: Set[str] = set()
+    for cfg, _ in reachable:
+        if cfg.host not in seen_hosts:
+            seen_hosts.add(cfg.host)
+            hosts_order.append(cfg.host)
+
+    def _resolve(h: str) -> Tuple[str, str]:
+        try:
+            ipaddress.ip_address(h)
+            return (h, h)
+        except ValueError:
+            try:
+                return (h, socket.gethostbyname(h))
+            except OSError:
+                return (h, "")
+
+    host_ip: Dict[str, str] = {}
+    with ThreadPoolExecutor(max_workers=32) as pool:
+        for h, ip in pool.map(_resolve, hosts_order):
+            if ip:
+                host_ip[h] = ip
+
+    def _prefix_key(ip: str) -> str:
+        return ip.rsplit(".", 1)[0] if "." in ip and ":" not in ip else ip
+
+    prefix_rep_ip: Dict[str, str] = {}
+    rep_ips_order: List[str] = []
+    for h in hosts_order:
+        ip = host_ip.get(h)
+        if not ip:
+            continue
+        pk = _prefix_key(ip)
+        if pk not in prefix_rep_ip:
+            prefix_rep_ip[pk] = ip
+            rep_ips_order.append(ip)
+
+    ip_cc: Dict[str, str] = {}
+    for start in range(0, min(len(rep_ips_order), 1200), 100):
+        batch = rep_ips_order[start : start + 100]
+        try:
+            req = urllib.request.Request(
+                "http://ip-api.com/batch?fields=query,countryCode,status",
+                data=json.dumps(batch).encode("utf-8"),
+                headers={"Content-Type": "application/json", "User-Agent": "curl/8.5"},
+            )
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                rows = json.loads(resp.read().decode("utf-8", errors="replace"))
+                if isinstance(rows, list):
+                    for row in rows:
+                        if isinstance(row, dict) and row.get("status") == "success":
+                            ip_cc[str(row.get("query") or "")] = str(row.get("countryCode") or "").upper()
+                rem = resp.headers.get("X-Rl")
+                if rem is not None and int(rem) <= 1:
+                    break
+        except Exception:
+            break
+
+    prefix_cc = {pk: ip_cc[rep] for pk, rep in prefix_rep_ip.items() if rep in ip_cc}
+    return {h: prefix_cc.get(_prefix_key(ip), "") for h, ip in host_ip.items()}
+
+
 def prefilter_tcp(
     configs: List[ProxyConfig],
-    max_probe: int = 4000,
-    max_candidates: int = 240,
+    max_probe: int = 4500,
+    max_candidates: int = 350,
+    eu_quota: int = 175,
     concurrency: int = 250,
 ) -> List[Tuple[ProxyConfig, float]]:
-    """Concurrently TCP-ping configs and return balanced fastest candidates across protocols."""
+    """Concurrently TCP-ping configs and return global + EU/Luxembourg-closest candidates."""
     pool = list(configs)
     if len(pool) > max_probe:
         # Stratified sample across protocols so each protocol stays represented
@@ -89,25 +203,24 @@ def prefilter_tcp(
     reachable = asyncio.run(_tcp_filter_async(pool, concurrency=concurrency))
     reachable.sort(key=lambda x: x[1])
 
-    # Keep protocol diversity among top TCP candidates
-    by_proto_ok: Dict[str, List[Tuple[ProxyConfig, float]]] = {}
-    for item in reachable:
-        by_proto_ok.setdefault(item[0].protocol, []).append(item)
+    effective_eu = 0 if eu_quota <= 0 else min(eu_quota, max_candidates // 2 if max_candidates < 50 else max_candidates)
+    global_quota = max(max_candidates - effective_eu, 0)
+    seen_keys: Set[str] = set()
 
-    selected: List[Tuple[ProxyConfig, float]] = []
-    idx = 0
-    while len(selected) < max_candidates:
-        added = False
-        for proto in ("vless", "vmess", "trojan", "ss"):
-            plist = by_proto_ok.get(proto, [])
-            if idx < len(plist):
-                selected.append(plist[idx])
-                added = True
-                if len(selected) >= max_candidates:
-                    break
-        if not added:
-            break
-        idx += 1
+    selected = _pick_diverse_by_protocol(reachable, global_quota, seen_keys)
+
+    if effective_eu > 0 and reachable:
+        host_cc = _lookup_host_countries(reachable)
+        eu_pool = [
+            (cfg, ms)
+            for cfg, ms in reachable
+            if cfg.dedup_key not in seen_keys and eu_lux_distance_km(host_cc.get(cfg.host, "")) is not None
+        ]
+        eu_pool.sort(key=lambda item: (_eu_ring(host_cc.get(item[0].host, "")), item[1]))
+        selected.extend(_pick_diverse_by_protocol(eu_pool, effective_eu, seen_keys))
+
+    if len(selected) < max_candidates:
+        selected.extend(_pick_diverse_by_protocol(reachable, max_candidates - len(selected), seen_keys))
 
     return selected
 

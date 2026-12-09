@@ -17,6 +17,50 @@ def country_flag(code: str) -> str:
     return chr(0x1F1E6 + ord(code[0]) - ord("A")) + chr(0x1F1E6 + ord(code[1]) - ord("A"))
 
 
+# Approximate great-circle distance (km) from Luxembourg (49.61N, 6.13E) to European hubs.
+EU_LUX_PROXIMITY_KM: Dict[str, int] = {
+    "LU": 0,     # Luxembourg
+    "BE": 185,   # Belgium
+    "DE": 190,   # Germany (Frankfurt)
+    "FR": 290,   # France
+    "CH": 305,   # Switzerland
+    "NL": 315,   # Netherlands
+    "LI": 420,   # Liechtenstein
+    "GB": 490,   # United Kingdom
+    "IT": 550,   # Italy (Milan)
+    "CZ": 600,   # Czechia
+    "AT": 610,   # Austria
+    "MC": 680,   # Monaco
+    "DK": 730,   # Denmark
+    "SI": 740,   # Slovenia
+    "PL": 850,   # Poland
+    "SK": 850,   # Slovakia
+    "HR": 880,   # Croatia
+    "IE": 920,   # Ireland
+    "AD": 930,   # Andorra
+    "HU": 990,   # Hungary
+    "NO": 1150,  # Norway
+    "SE": 1220,  # Sweden
+    "ES": 1260,  # Spain
+    "LT": 1410,  # Lithuania
+    "RO": 1460,  # Romania
+    "LV": 1470,  # Latvia
+    "EE": 1570,  # Estonia
+    "FI": 1620,  # Finland
+    "BG": 1620,  # Bulgaria
+    "MT": 1660,  # Malta
+    "PT": 1700,  # Portugal
+    "GR": 1780,  # Greece
+    "IS": 2250,  # Iceland
+    "CY": 2700,  # Cyprus
+}
+
+
+def eu_lux_distance_km(code: str) -> Optional[int]:
+    """Return distance in km from Luxembourg for EU/EEA/Western-Central Europe codes."""
+    return EU_LUX_PROXIMITY_KM.get((code or "").strip().upper())
+
+
 @dataclass
 class IPReputation:
     ip: str

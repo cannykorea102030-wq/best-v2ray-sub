@@ -66,8 +66,9 @@ jobs:
           TOP_N="${INPUT_TOP_N:-10}"
           python3 -m src.main \
             --xray-bin /tmp/xray/xray \
-            --max-probe 4500 \
-            --max-candidates 225 \
+            --max-probe 5000 \
+            --max-candidates 350 \
+            --eu-quota 175 \
             --top-n "${TOP_N}" \
             --batch-size 25 \
             --repo "${{ github.repository }}" \

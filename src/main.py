@@ -14,8 +14,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Fetch, test, and publish Top-10 V2Ray/Xray subscription.")
     parser.add_argument("--out-dir", type=Path, default=Path("sub"), help="Output directory for subscription files")
     parser.add_argument("--readme", type=Path, default=Path("README.md"), help="README.md dashboard path")
-    parser.add_argument("--max-probe", type=int, default=4000, help="Max unique configs to TCP-probe")
-    parser.add_argument("--max-candidates", type=int, default=225, help="Max TCP-reachable candidates to test with Xray")
+    parser.add_argument("--max-probe", type=int, default=4500, help="Max unique configs to TCP-probe")
+    parser.add_argument("--max-candidates", type=int, default=350, help="Max TCP-reachable candidates to test with Xray")
+    parser.add_argument("--eu-quota", type=int, default=175, help="Reserved candidates from EU/closest to Luxembourg")
     parser.add_argument("--top-n", type=int, default=10, help="Number of top proxies to include in top10 subscription")
     parser.add_argument("--batch-size", type=int, default=25, help="Proxies per Xray instance batch")
     parser.add_argument("--xray-bin", type=str, default=None, help="Explicit path to xray binary")
@@ -38,9 +39,14 @@ def main() -> int:
     configs, parse_stats = fetch_all_configs()
     print(f"      Parsed {parse_stats['valid']} unique valid configs (from {parse_stats['total_lines']} lines).")
 
-    print(f"[2/4] Async TCP pre-filtering up to {args.max_probe} configs...")
-    candidates = prefilter_tcp(configs, max_probe=args.max_probe, max_candidates=args.max_candidates)
-    print(f"      Selected {len(candidates)} fastest TCP-reachable candidates across protocols.")
+    print(f"[2/4] Async TCP pre-filtering up to {args.max_probe} configs (reserving {args.eu_quota} EU/Luxembourg-region slots)...")
+    candidates = prefilter_tcp(
+        configs,
+        max_probe=args.max_probe,
+        max_candidates=args.max_candidates,
+        eu_quota=args.eu_quota,
+    )
+    print(f"      Selected {len(candidates)} candidates across global + EU pools.")
 
     print("[3/4] Testing candidates end-to-end via Xray-core (ping, speed, exit IP, cleanliness, unlocks)...")
     tested = test_with_xray(candidates, xray_bin=args.xray_bin, batch_size=args.batch_size)
