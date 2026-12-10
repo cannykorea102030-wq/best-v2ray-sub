@@ -3,28 +3,27 @@ allow-lan: false
 mode: rule
 log-level: warning
 proxies:
-  - {"name": "🇩🇪 Germany 01 (224ms Clean54)", "type": "ss", "server": "149.40.57.138", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
-  - {"name": "🇩🇪 Germany 02 (260ms Clean54)", "type": "ss", "server": "149.40.57.133", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
-  - {"name": "🇩🇪 Germany 03 (250ms Clean51)", "type": "ss", "server": "149.40.57.135", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
-  - {"name": "🇩🇪 Germany 04 (232ms Clean51)", "type": "ss", "server": "149.40.57.134", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
-  - {"name": "🇩🇪 Germany 05 (457ms Clean56)", "type": "ss", "server": "185.176.204.18", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
-  - {"name": "🇩🇪 Germany 06 (473ms Clean56)", "type": "ss", "server": "47.91.77.165", "port": 443, "cipher": "2022-blake3-chacha20-poly1305", "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=", "udp": true}
-  - {"name": "🇩🇪 Germany 07 (475ms Clean56)", "type": "ss", "server": "8.211.8.225", "port": 443, "cipher": "2022-blake3-chacha20-poly1305", "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=", "udp": true}
-  - {"name": "🇫🇷 France 08 (489ms Clean56)", "type": "ss", "server": "79.137.99.183", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
-  - {"name": "🇫🇷 France 09 (506ms Clean56)", "type": "ss", "server": "172.99.189.142", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
-  - {"name": "🇩🇪 Germany 10 (510ms Clean56)", "type": "ss", "server": "15.237.186.144", "port": 443, "cipher": "2022-blake3-chacha20-poly1305", "password": "+Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=", "udp": true}
+  - {"name": "🇩🇪 Germany 02 (414ms Clean56)", "type": "ss", "server": "185.176.204.18", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
+  - {"name": "🇩🇪 Germany 03 (428ms Clean56)", "type": "ss", "server": "8.209.80.17", "port": 443, "cipher": "2022-blake3-chacha20-poly1305", "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=", "udp": true}
+  - {"name": "🇩🇪 Germany 04 (436ms Clean56)", "type": "ss", "server": "47.91.77.165", "port": 443, "cipher": "2022-blake3-chacha20-poly1305", "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=", "udp": true}
+  - {"name": "🇩🇪 Germany 05 (447ms Clean56)", "type": "ss", "server": "8.211.8.225", "port": 443, "cipher": "2022-blake3-chacha20-poly1305", "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=", "udp": true}
+  - {"name": "🇫🇷 France 06 (415ms Clean56)", "type": "ss", "server": "167.17.64.22", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
+  - {"name": "🇩🇪 Germany 07 (717ms Clean56)", "type": "vmess", "server": "216.106.187.137", "port": 443, "uuid": "ee716238-0808-4db5-a6be-145dab475114", "alterId": 0, "cipher": "auto", "tls": true, "skip-cert-verify": false, "network": "ws", "servername": "avgobeat.org", "ws-opts": {"path": "/linkvws", "headers": {"Host": "avgobeat.org"}}}
+  - {"name": "🇳🇱 Netherlands 08 (422ms Clean56)", "type": "ss", "server": "151.241.19.36", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
+  - {"name": "🇳🇱 Netherlands 09 (539ms Clean56)", "type": "ss", "server": "108.181.122.170", "port": 443, "cipher": "chacha20-ietf-poly1305", "password": "CJmTCCx7Ltud", "udp": true}
+  - {"name": "🇳🇱 Netherlands 10 (445ms Clean56)", "type": "ss", "server": "82.38.31.66", "port": 8080, "cipher": "chacha20-ietf-poly1305", "password": "oZIoA69Q8yhcQV8ka3Pa3A", "udp": true}
 proxy-groups:
   - name: "SELECT"
     type: select
-    proxies: ["AUTO-BEST", "FALLBACK", "🇩🇪 Germany 01 (224ms Clean54)", "🇩🇪 Germany 02 (260ms Clean54)", "🇩🇪 Germany 03 (250ms Clean51)", "🇩🇪 Germany 04 (232ms Clean51)", "🇩🇪 Germany 05 (457ms Clean56)", "🇩🇪 Germany 06 (473ms Clean56)", "🇩🇪 Germany 07 (475ms Clean56)", "🇫🇷 France 08 (489ms Clean56)", "🇫🇷 France 09 (506ms Clean56)", "🇩🇪 Germany 10 (510ms Clean56)"]
+    proxies: ["AUTO-BEST", "FALLBACK", "🇩🇪 Germany 02 (414ms Clean56)", "🇩🇪 Germany 03 (428ms Clean56)", "🇩🇪 Germany 04 (436ms Clean56)", "🇩🇪 Germany 05 (447ms Clean56)", "🇫🇷 France 06 (415ms Clean56)", "🇩🇪 Germany 07 (717ms Clean56)", "🇳🇱 Netherlands 08 (422ms Clean56)", "🇳🇱 Netherlands 09 (539ms Clean56)", "🇳🇱 Netherlands 10 (445ms Clean56)"]
   - name: "AUTO-BEST"
     type: url-test
-    proxies: ["🇩🇪 Germany 01 (224ms Clean54)", "🇩🇪 Germany 02 (260ms Clean54)", "🇩🇪 Germany 03 (250ms Clean51)", "🇩🇪 Germany 04 (232ms Clean51)", "🇩🇪 Germany 05 (457ms Clean56)", "🇩🇪 Germany 06 (473ms Clean56)", "🇩🇪 Germany 07 (475ms Clean56)", "🇫🇷 France 08 (489ms Clean56)", "🇫🇷 France 09 (506ms Clean56)", "🇩🇪 Germany 10 (510ms Clean56)"]
+    proxies: ["🇩🇪 Germany 02 (414ms Clean56)", "🇩🇪 Germany 03 (428ms Clean56)", "🇩🇪 Germany 04 (436ms Clean56)", "🇩🇪 Germany 05 (447ms Clean56)", "🇫🇷 France 06 (415ms Clean56)", "🇩🇪 Germany 07 (717ms Clean56)", "🇳🇱 Netherlands 08 (422ms Clean56)", "🇳🇱 Netherlands 09 (539ms Clean56)", "🇳🇱 Netherlands 10 (445ms Clean56)"]
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
   - name: "FALLBACK"
     type: fallback
-    proxies: ["🇩🇪 Germany 01 (224ms Clean54)", "🇩🇪 Germany 02 (260ms Clean54)", "🇩🇪 Germany 03 (250ms Clean51)", "🇩🇪 Germany 04 (232ms Clean51)", "🇩🇪 Germany 05 (457ms Clean56)", "🇩🇪 Germany 06 (473ms Clean56)", "🇩🇪 Germany 07 (475ms Clean56)", "🇫🇷 France 08 (489ms Clean56)", "🇫🇷 France 09 (506ms Clean56)", "🇩🇪 Germany 10 (510ms Clean56)"]
+    proxies: ["🇩🇪 Germany 02 (414ms Clean56)", "🇩🇪 Germany 03 (428ms Clean56)", "🇩🇪 Germany 04 (436ms Clean56)", "🇩🇪 Germany 05 (447ms Clean56)", "🇫🇷 France 06 (415ms Clean56)", "🇩🇪 Germany 07 (717ms Clean56)", "🇳🇱 Netherlands 08 (422ms Clean56)", "🇳🇱 Netherlands 09 (539ms Clean56)", "🇳🇱 Netherlands 10 (445ms Clean56)"]
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
 rules:
