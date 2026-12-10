@@ -1,5 +1,0 @@
-#profile-title: base64:VmVyaWZpZWQgRVMgUHJveGllcw==
-#profile-update-interval: 1
-#subscription-userinfo: upload=0; download=0; total=10737418240000000; expire=2546249531
-#profile-web-page-url: https://github.com/cannykorea102030-wq/best-v2ray-sub
-vless://cc84e386-b814-4cc8-bef1-a0732da9a6b3@179.255.176.26:20113?security=reality&encryption=none&pbk=zc8xxFUb7t-0Sqa4tORr_uTH4bFKsJjyqqgTLeoGtlY&headerType=none&type=tcp&flow=xtls-rprx-vision&sni=betmenvpn.store&sid=fcfff30694e4a94b#%F0%9F%87%AA%F0%9F%87%B8%20Spain%20%28%2301%29%20%7C%20IP%3A179.255.189.53%20%7C%20836ms%20%7C%205.3Mbps%20%7C%20Clean%3A90%20%7C%20vless
