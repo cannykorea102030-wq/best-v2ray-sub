@@ -2,8 +2,8 @@
 
 Automated proxy aggregator, end-to-end speed/ping tester, and IP cleanliness scorer sourced from [`barry-far/V2ray-Config`](https://github.com/barry-far/V2ray-Config) (updated **every hour** by GitHub Actions). Every proxy comment automatically starts with the **detected exit-IP country flag, country name, and exit IP** so you know the location before connecting.
 
-- **Last Updated:** `2026-12-10 20:30 UTC`
-- **Parsed Unique Configs:** `4126` | **Xray Verified Working:** `113` (**EU/Lux-Region Working:** `79`)
+- **Last Updated:** `2026-12-10 22:20 UTC`
+- **Parsed Unique Configs:** `4126` | **Xray Verified Working:** `113` (**EU/Lux-Region Working:** `72`)
 
 ## 1. Global Subscription (All Countries — Unfiltered)
 
@@ -34,37 +34,37 @@ Automated proxy aggregator, end-to-end speed/ping tester, and IP cleanliness sco
 - **By Protocol:**
   [`vless`](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_protocol/vless.txt) | [`vmess`](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_protocol/vmess.txt) | [`trojan`](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_protocol/trojan.txt) | [`ss`](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_protocol/ss.txt)
 - **By Exit Country (Base64):**
-  [🇨🇦 CA (2)](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_country/CA_base64.txt) | [🇩🇪 DE (15)](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_country/DE_base64.txt) | [🇫🇮 FI (1)](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_country/FI_base64.txt) | [🇫🇷 FR (20)](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_country/FR_base64.txt) | [🇬🇧 GB (2)](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_country/GB_base64.txt) | [🇳🇱 NL (39)](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_country/NL_base64.txt) | [🇸🇪 SE (2)](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_country/SE_base64.txt) | [🇸🇬 SG (1)](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_country/SG_base64.txt) | [🇺🇸 US (31)](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_country/US_base64.txt)
+  [🇩🇪 DE (19)](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_country/DE_base64.txt) | [🇫🇮 FI (1)](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_country/FI_base64.txt) | [🇫🇷 FR (15)](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_country/FR_base64.txt) | [🇬🇧 GB (4)](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_country/GB_base64.txt) | [🇳🇱 NL (31)](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_country/NL_base64.txt) | [🇸🇪 SE (2)](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_country/SE_base64.txt) | [🇸🇬 SG (1)](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_country/SG_base64.txt) | [🇺🇸 US (40)](https://raw.githubusercontent.com/cannykorea102030-wq/best-v2ray-sub/main/sub/by_country/US_base64.txt)
 
 ## Top 10 Live Proxies (Global Unfiltered)
 
 | # | Country | Protocol | Exit IP | Ping (Jitter) | Download Speed | IP Clean | IP Type | ISP | Unlocks | Score |
 |---:|:---|:---:|---|---:|---:|---:|---|---|---|---:|
-| 1 | 🇺🇸 United States | `ss` | `172.111.38.72` | 19 ms (±45) | **195.4 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 86.0 |
-| 2 | 🇺🇸 United States | `ss` | `45.86.51.142` | 18 ms (±65) | **89.5 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 85.2 |
-| 3 | 🇺🇸 United States | `ss` | `185.230.230.142` | 17 ms (±70) | **81.0 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 85.1 |
-| 4 | 🇺🇸 United States | `vmess` | `67.220.95.3` | 42 ms (±31) | **126.6 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 85.0 |
-| 5 | 🇺🇸 United States | `vmess` | `67.220.95.49` | 42 ms (±32) | **124.2 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 84.9 |
-| 6 | 🇺🇸 United States | `ss` | `2604:a880:800:14:0:2:69c9:4000` | 45 ms (±40) | **52.7 Mbps** | **56/100** | Proxy/VPN | DigitalOcean, LLC | Google, YouTube, ChatGPT | 84.4 |
-| 7 | 🇺🇸 United States | `vmess` | `172.111.38.246` | 46 ms (±42) | **193.9 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 84.2 |
-| 8 | 🇺🇸 United States | `ss` | `200.102.179.179` | 53 ms (±33) | **144.4 Mbps** | **56/100** | Proxy/VPN | WEDEPLOY SAS | Google, YouTube, ChatGPT | 84.2 |
-| 9 | 🇺🇸 United States | `ss` | `135.148.42.13` | 70 ms (±22) | **158.8 Mbps** | **56/100** | Proxy/VPN | OVH SAS | Google, YouTube, ChatGPT | 83.5 |
-| 10 | 🇺🇸 United States | `ss` | `193.151.163.142` | 84 ms (±42) | **115.2 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 81.8 |
+| 1 | 🇺🇸 United States | `ss` | `199.71.214.201` | 60 ms (±30) | **88.8 Mbps** | **56/100** | Proxy/VPN | Psychz Networks | Google, YouTube, ChatGPT | 83.8 |
+| 2 | 🇺🇸 United States | `ss` | `95.215.201.142` | 115 ms (±8) | **61.4 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 81.0 |
+| 3 | 🇺🇸 United States | `ss` | `172.111.38.72` | 119 ms (±5) | **50.5 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 80.8 |
+| 4 | 🇺🇸 United States | `ss` | `23.150.152.38` | 129 ms (±21) | **51.6 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 79.5 |
+| 5 | 🇺🇸 United States | `ss` | `45.86.51.142` | 129 ms (±12) | **49.2 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 79.3 |
+| 6 | 🇺🇸 United States | `ss` | `185.215.132.142` | 146 ms (±15) | **53.0 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 78.7 |
+| 7 | 🇺🇸 United States | `ss` | `185.215.132.133` | 142 ms (±26) | **56.8 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 78.5 |
+| 8 | 🇺🇸 United States | `ss` | `38.22.17.219` | 153 ms (±11) | **51.8 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 78.4 |
+| 9 | 🇺🇸 United States | `ss` | `38.107.226.140` | 126 ms (±14) | **47.2 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 77.8 |
+| 10 | 🇺🇸 United States | `ss` | `193.151.160.142` | 126 ms (±47) | **48.1 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 77.2 |
 
 ## Top 10 EU Live Proxies (Closest to Luxembourg)
 
 | # | Country | Protocol | Exit IP | Ping (Runner) | Download Speed | IP Clean | IP Type | ISP | Unlocks | EU Score |
 |---:|:---|:---:|---|---:|---:|---:|---|---|---|---:|
-| 1 | 🇩🇪 Germany | `ss` | `149.40.57.138` | 109 ms (±28) | **54.5 Mbps** | **54/100** | Proxy/VPN | Datacamp Limited | Google, YouTube, ChatGPT | 84.2 |
-| 2 | 🇩🇪 Germany | `ss` | `149.40.57.133` | 106 ms (±30) | **41.4 Mbps** | **54/100** | Proxy/VPN | Datacamp Limited | Google, YouTube, ChatGPT | 79.0 |
-| 3 | 🇩🇪 Germany | `vless` | `31.77.8.4` | 234 ms (±329) | **15.7 Mbps** | **90/100** | Datacenter | PLAY2GO - FZCO | Google, YouTube, ChatGPT | 68.6 |
-| 4 | 🇫🇷 France | `ss` | `38.109.228.110` | 272 ms (±13) | **21.5 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 66.4 |
-| 5 | 🇫🇷 France | `ss` | `172.99.189.142` | 263 ms (±29) | **22.0 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 66.2 |
-| 6 | 🇫🇷 France | `ss` | `167.17.64.27` | 261 ms (±26) | **21.8 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 66.1 |
-| 7 | 🇳🇱 Netherlands | `ss` | `193.29.139.168` | 271 ms (±23) | **20.9 Mbps** | **56/100** | Proxy/VPN | Greenhost BV | Google, YouTube, ChatGPT | 65.3 |
-| 8 | 🇳🇱 Netherlands | `ss` | `193.29.139.221` | 271 ms (±11) | **20.0 Mbps** | **56/100** | Proxy/VPN | Greenhost BV | Google, YouTube, ChatGPT | 65.1 |
-| 9 | 🇫🇷 France | `ss` | `23.162.152.22` | 269 ms (±17) | **19.6 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 65.1 |
-| 10 | 🇳🇱 Netherlands | `ss` | `193.29.139.235` | 286 ms (±10) | **19.7 Mbps** | **56/100** | Proxy/VPN | Greenhost BV | Google, YouTube, ChatGPT | 64.9 |
+| 1 | 🇩🇪 Germany | `vless` | `31.77.8.4` | 257 ms (±430) | **11.9 Mbps** | **90/100** | Datacenter | PLAY2GO - FZCO | Google, YouTube, ChatGPT | 66.3 |
+| 2 | 🇩🇪 Germany | `ss` | `185.176.204.142` | 370 ms (±27) | **15.7 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 64.2 |
+| 3 | 🇩🇪 Germany | `vmess` | `104.28.197.9` | 390 ms (±23) | **15.3 Mbps** | **56/100** | Proxy/VPN | Cloudflare, Inc. | Google, YouTube, ChatGPT | 64.1 |
+| 4 | 🇩🇪 Germany | `ss` | `163.123.193.6` | 483 ms (±38) | **14.7 Mbps** | **56/100** | Proxy/VPN | AGX Management Consultancy - | Google, YouTube, ChatGPT | 63.2 |
+| 5 | 🇳🇱 Netherlands | `vless` | `150.251.143.15` | 340 ms (±503) | **10.3 Mbps** | **90/100** | Datacenter | Paul Sagov | Google, YouTube, ChatGPT | 63.2 |
+| 6 | 🇫🇷 France | `ss` | `167.17.64.175` | 392 ms (±0) | **15.3 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 63.1 |
+| 7 | 🇫🇷 France | `ss` | `167.17.64.27` | 386 ms (±4) | **15.3 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 63.0 |
+| 8 | 🇫🇷 France | `ss` | `172.99.189.142` | 392 ms (±5) | **15.3 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 62.9 |
+| 9 | 🇫🇷 France | `ss` | `167.17.64.22` | 381 ms (±3) | **14.4 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 62.5 |
+| 10 | 🇫🇷 France | `ss` | `38.109.228.110` | 390 ms (±15) | **15.1 Mbps** | **56/100** | Proxy/VPN | GTHost | Google, YouTube, ChatGPT | 62.5 |
 
 ## How Ranking & IP Cleanliness Work
 
