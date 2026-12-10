@@ -3,28 +3,28 @@ allow-lan: false
 mode: rule
 log-level: warning
 proxies:
-  - {"name": "🇺🇸 United States 01 (81ms Clean56)", "type": "ss", "server": "108.181.88.2", "port": 443, "cipher": "chacha20-ietf-poly1305", "password": "6yzcGxLalx0T", "udp": true}
-  - {"name": "🇺🇸 United States 02 (62ms Clean56)", "type": "ss", "server": "67.220.73.178", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
-  - {"name": "🇺🇸 United States 03 (77ms Clean56)", "type": "ss", "server": "38.128.66.32", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
-  - {"name": "🇺🇸 United States 04 (100ms Clean56)", "type": "ss", "server": "216.106.178.169", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
-  - {"name": "🇺🇸 United States 05 (111ms Clean56)", "type": "ss", "server": "67.220.73.247", "port": 443, "cipher": "chacha20-ietf-poly1305", "password": "DGjtV63aPW3E", "udp": true}
-  - {"name": "🇺🇸 United States 06 (114ms Clean56)", "type": "vmess", "server": "38.64.138.187", "port": 1270, "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735", "alterId": 0, "cipher": "auto", "tls": true, "skip-cert-verify": false, "network": "tcp", "servername": "xmfhlpy.com"}
-  - {"name": "🇺🇸 United States 07 (128ms Clean56)", "type": "ss", "server": "45.86.51.18", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
-  - {"name": "🇺🇸 United States 08 (127ms Clean56)", "type": "ss", "server": "172.111.38.72", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
-  - {"name": "🇺🇸 United States 09 (133ms Clean56)", "type": "ss", "server": "185.230.230.18", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
-  - {"name": "🇺🇸 United States 10 (148ms Clean56)", "type": "ss", "server": "185.215.132.9", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
+  - {"name": "🇺🇸 United States 01 (45ms Clean56)", "type": "ss", "server": "38.143.66.146", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
+  - {"name": "🇺🇸 United States 02 (53ms Clean56)", "type": "vmess", "server": "38.143.66.142", "port": 1270, "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735", "alterId": 0, "cipher": "auto", "tls": true, "skip-cert-verify": false, "network": "tcp", "servername": "xmfhlpy.com"}
+  - {"name": "🇺🇸 United States 03 (93ms Clean56)", "type": "ss", "server": "23.150.152.38", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
+  - {"name": "🇺🇸 United States 04 (95ms Clean56)", "type": "ss", "server": "137.184.89.151", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
+  - {"name": "🇺🇸 United States 05 (101ms Clean56)", "type": "vless", "server": "104.17.115.244", "port": 443, "uuid": "b789f9f2-4c24-49f5-8c8d-d023b8777f3f", "tls": true, "skip-cert-verify": false, "network": "ws", "servername": "senflarelink-node-l6kpt0.pages.dev", "client-fingerprint": "chrome", "ws-opts": {"path": "/", "headers": {"Host": "senflarelink-node-l6kpt0.pages.dev"}}}
+  - {"name": "🇺🇸 United States 06 (127ms Clean56)", "type": "vless", "server": "104.19.202.211", "port": 443, "uuid": "b789f9f2-4c24-49f5-8c8d-d023b8777f3f", "tls": true, "skip-cert-verify": false, "network": "ws", "servername": "senflarelink-node-i1pg99.pages.dev", "client-fingerprint": "chrome", "ws-opts": {"path": "/", "headers": {"Host": "senflarelink-node-i1pg99.pages.dev"}}}
+  - {"name": "🇺🇸 United States 07 (133ms Clean56)", "type": "ss", "server": "95.215.201.18", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
+  - {"name": "🇺🇸 United States 08 (148ms Clean56)", "type": "ss", "server": "169.197.142.68", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
+  - {"name": "🇺🇸 United States 09 (191ms Clean56)", "type": "ss", "server": "38.128.66.32", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
+  - {"name": "🇺🇸 United States 10 (190ms Clean56)", "type": "ss", "server": "216.106.178.169", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
 proxy-groups:
   - name: "SELECT"
     type: select
-    proxies: ["AUTO-BEST", "FALLBACK", "🇺🇸 United States 01 (81ms Clean56)", "🇺🇸 United States 02 (62ms Clean56)", "🇺🇸 United States 03 (77ms Clean56)", "🇺🇸 United States 04 (100ms Clean56)", "🇺🇸 United States 05 (111ms Clean56)", "🇺🇸 United States 06 (114ms Clean56)", "🇺🇸 United States 07 (128ms Clean56)", "🇺🇸 United States 08 (127ms Clean56)", "🇺🇸 United States 09 (133ms Clean56)", "🇺🇸 United States 10 (148ms Clean56)"]
+    proxies: ["AUTO-BEST", "FALLBACK", "🇺🇸 United States 01 (45ms Clean56)", "🇺🇸 United States 02 (53ms Clean56)", "🇺🇸 United States 03 (93ms Clean56)", "🇺🇸 United States 04 (95ms Clean56)", "🇺🇸 United States 05 (101ms Clean56)", "🇺🇸 United States 06 (127ms Clean56)", "🇺🇸 United States 07 (133ms Clean56)", "🇺🇸 United States 08 (148ms Clean56)", "🇺🇸 United States 09 (191ms Clean56)", "🇺🇸 United States 10 (190ms Clean56)"]
   - name: "AUTO-BEST"
     type: url-test
-    proxies: ["🇺🇸 United States 01 (81ms Clean56)", "🇺🇸 United States 02 (62ms Clean56)", "🇺🇸 United States 03 (77ms Clean56)", "🇺🇸 United States 04 (100ms Clean56)", "🇺🇸 United States 05 (111ms Clean56)", "🇺🇸 United States 06 (114ms Clean56)", "🇺🇸 United States 07 (128ms Clean56)", "🇺🇸 United States 08 (127ms Clean56)", "🇺🇸 United States 09 (133ms Clean56)", "🇺🇸 United States 10 (148ms Clean56)"]
+    proxies: ["🇺🇸 United States 01 (45ms Clean56)", "🇺🇸 United States 02 (53ms Clean56)", "🇺🇸 United States 03 (93ms Clean56)", "🇺🇸 United States 04 (95ms Clean56)", "🇺🇸 United States 05 (101ms Clean56)", "🇺🇸 United States 06 (127ms Clean56)", "🇺🇸 United States 07 (133ms Clean56)", "🇺🇸 United States 08 (148ms Clean56)", "🇺🇸 United States 09 (191ms Clean56)", "🇺🇸 United States 10 (190ms Clean56)"]
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
   - name: "FALLBACK"
     type: fallback
-    proxies: ["🇺🇸 United States 01 (81ms Clean56)", "🇺🇸 United States 02 (62ms Clean56)", "🇺🇸 United States 03 (77ms Clean56)", "🇺🇸 United States 04 (100ms Clean56)", "🇺🇸 United States 05 (111ms Clean56)", "🇺🇸 United States 06 (114ms Clean56)", "🇺🇸 United States 07 (128ms Clean56)", "🇺🇸 United States 08 (127ms Clean56)", "🇺🇸 United States 09 (133ms Clean56)", "🇺🇸 United States 10 (148ms Clean56)"]
+    proxies: ["🇺🇸 United States 01 (45ms Clean56)", "🇺🇸 United States 02 (53ms Clean56)", "🇺🇸 United States 03 (93ms Clean56)", "🇺🇸 United States 04 (95ms Clean56)", "🇺🇸 United States 05 (101ms Clean56)", "🇺🇸 United States 06 (127ms Clean56)", "🇺🇸 United States 07 (133ms Clean56)", "🇺🇸 United States 08 (148ms Clean56)", "🇺🇸 United States 09 (191ms Clean56)", "🇺🇸 United States 10 (190ms Clean56)"]
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
 rules:
