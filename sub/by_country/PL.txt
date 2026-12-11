@@ -2,4 +2,4 @@
 #profile-update-interval: 1
 #subscription-userinfo: upload=0; download=0; total=10737418240000000; expire=2546249531
 #profile-web-page-url: https://github.com/cannykorea102030-wq/best-v2ray-sub
-trojan://t5ZTZ0bYgRLNmJKv-Wg2wmsMx21s6RhX@78.17.171.140:2053?path=/2fc2ec03a65d451dffa4592d68c43a29?&security=tls&alpn=http/1.1&insecure=0&host=ra-p1.victorycloud.ru&type=ws&allowInsecure=0&sni=ra-p1.victorycloud.ru#%F0%9F%87%B5%F0%9F%87%B1%20Poland%20%28%2301%29%20%7C%20IP%3A78.17.171.140%20%7C%20648ms%20%7C%2012.2Mbps%20%7C%20Clean%3A72%20%7C%20trojan
+trojan://t5ZTZ0bYgRLNmJKv-Wg2wmsMx21s6RhX@78.17.171.140:2053?path=/2fc2ec03a65d451dffa4592d68c43a29?&security=tls&alpn=http/1.1&insecure=0&host=ra-p1.victorycloud.ru&type=ws&allowInsecure=0&sni=ra-p1.victorycloud.ru#%F0%9F%87%B5%F0%9F%87%B1%20Poland%20%28%2301%29%20%7C%20IP%3A78.17.171.140%20%7C%20617ms%20%7C%2013.2Mbps%20%7C%20Clean%3A72%20%7C%20trojan

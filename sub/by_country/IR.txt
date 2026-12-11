@@ -2,4 +2,4 @@
 #profile-update-interval: 1
 #subscription-userinfo: upload=0; download=0; total=10737418240000000; expire=2546249531
 #profile-web-page-url: https://github.com/cannykorea102030-wq/best-v2ray-sub
-vless://400a9bd2-6399-46c6-9f53-8cb8ffb2ba81@31.59.169.173:443?encryption=none&security=reality&sni=31-59-169-173.sslip.io&fp=chrome&pbk=QVq6xjHAVdgdRojPFArpW13c1wnAm_GevlFzZPXCuz8&sid=f3893dce87b95694&type=grpc&serviceName=grpc&mode=gun#%F0%9F%87%AE%F0%9F%87%B7%20Iran%20%28%2301%29%20%7C%20IP%3A31.59.169.173%20%7C%20242ms%20%7C%2012.8Mbps%20%7C%20Clean%3A90%20%7C%20vless
+vless://400a9bd2-6399-46c6-9f53-8cb8ffb2ba81@31.59.169.173:443?encryption=none&security=reality&sni=31-59-169-173.sslip.io&fp=chrome&pbk=QVq6xjHAVdgdRojPFArpW13c1wnAm_GevlFzZPXCuz8&sid=f3893dce87b95694&type=grpc&serviceName=grpc&mode=gun#%F0%9F%87%AE%F0%9F%87%B7%20Iran%20%28%2301%29%20%7C%20IP%3A31.59.169.173%20%7C%20246ms%20%7C%2016.0Mbps%20%7C%20Clean%3A90%20%7C%20vless
