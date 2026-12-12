@@ -1,0 +1,5 @@
+#profile-title: base64:VmVyaWZpZWQgQ0ggUHJveGllcw==
+#profile-update-interval: 1
+#subscription-userinfo: upload=0; download=0; total=10737418240000000; expire=2546249531
+#profile-web-page-url: https://github.com/cannykorea102030-wq/best-v2ray-sub
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@79.127.184.75:19999#%F0%9F%87%A8%F0%9F%87%AD%20Switzerland%20%28%2301%29%20%7C%20IP%3A79.127.184.75%20%7C%20478ms%20%7C%2011.9Mbps%20%7C%20Clean%3A64%20%7C%20ss
