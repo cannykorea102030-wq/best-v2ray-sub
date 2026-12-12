@@ -3,28 +3,27 @@ allow-lan: false
 mode: rule
 log-level: warning
 proxies:
-  - {"name": "🇫🇷 France 01 (418ms Clean82)", "type": "vmess", "server": "46.105.222.157", "port": 1270, "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735", "alterId": 0, "cipher": "auto", "tls": true, "skip-cert-verify": false, "network": "tcp", "servername": "xmfhlpy.com"}
-  - {"name": "🇫🇷 France 02 (423ms Clean82)", "type": "vmess", "server": "46.105.222.155", "port": 1270, "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735", "alterId": 0, "cipher": "auto", "tls": true, "skip-cert-verify": false, "network": "tcp", "servername": "xmfhlpy.com"}
-  - {"name": "🇫🇷 France 03 (422ms Clean82)", "type": "vmess", "server": "46.105.222.156", "port": 1270, "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735", "alterId": 0, "cipher": "auto", "tls": true, "skip-cert-verify": false, "network": "tcp", "servername": "xmfhlpy.com"}
-  - {"name": "🇫🇷 France 04 (417ms Clean82)", "type": "vmess", "server": "91.134.35.72", "port": 1270, "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735", "alterId": 0, "cipher": "auto", "tls": true, "skip-cert-verify": false, "network": "tcp", "servername": "xmfhlpy.com"}
-  - {"name": "🇩🇪 Germany 05 (311ms Clean64)", "type": "ss", "server": "185.176.204.18", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
-  - {"name": "🇫🇷 France 06 (330ms Clean69)", "type": "ss", "server": "79.137.99.183", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
-  - {"name": "🇫🇷 France 07 (407ms Clean64)", "type": "ss", "server": "23.162.152.245", "port": 443, "cipher": "chacha20-ietf-poly1305", "password": "ySGkGhr2sKHV", "udp": true}
-  - {"name": "🇫🇷 France 08 (432ms Clean64)", "type": "vless", "server": "62.210.91.10", "port": 23576, "uuid": "48ff2b70-e180-582f-8866-d9a2edeed5f5", "tls": true, "skip-cert-verify": false, "network": "tcp", "flow": "xtls-rprx-vision", "servername": "fuck.rkn", "reality-opts": {"public-key": "1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s", "short-id": "01"}}
-  - {"name": "🇳🇱 Netherlands 09 (420ms Clean64)", "type": "ss", "server": "108.181.122.170", "port": 443, "cipher": "chacha20-ietf-poly1305", "password": "CJmTCCx7Ltud", "udp": true}
-  - {"name": "🇳🇱 Netherlands 10 (409ms Clean64)", "type": "vless", "server": "51.158.206.26", "port": 23576, "uuid": "48ff2b70-e180-582f-8866-d9a2edeed5f5", "tls": true, "skip-cert-verify": false, "network": "tcp", "flow": "xtls-rprx-vision", "servername": "fuck.rkn", "client-fingerprint": "chrome", "reality-opts": {"public-key": "1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s", "short-id": "01"}}
+  - {"name": "🇫🇷 France 01 (495ms Clean82)", "type": "vmess", "server": "91.134.35.72", "port": 1270, "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735", "alterId": 0, "cipher": "auto", "tls": true, "skip-cert-verify": false, "network": "tcp", "servername": "xmfhlpy.com"}
+  - {"name": "🇫🇷 France 02 (501ms Clean82)", "type": "vmess", "server": "46.105.222.155", "port": 1270, "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735", "alterId": 0, "cipher": "auto", "tls": true, "skip-cert-verify": false, "network": "tcp", "servername": "xmfhlpy.com"}
+  - {"name": "🇫🇷 France 03 (492ms Clean82)", "type": "vmess", "server": "46.105.222.156", "port": 1270, "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735", "alterId": 0, "cipher": "auto", "tls": true, "skip-cert-verify": false, "network": "tcp", "servername": "xmfhlpy.com"}
+  - {"name": "🇫🇷 France 04 (484ms Clean82)", "type": "vmess", "server": "46.105.222.157", "port": 1270, "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735", "alterId": 0, "cipher": "auto", "tls": true, "skip-cert-verify": false, "network": "tcp", "servername": "xmfhlpy.com"}
+  - {"name": "🇩🇪 Germany 05 (453ms Clean82)", "type": "ss", "server": "80.253.251.2", "port": 1080, "cipher": "chacha20-ietf-poly1305", "password": "lPqY7vP1FQ6EN47cUqw2a5tZXA_GAqF_", "udp": true}
+  - {"name": "🇩🇪 Germany 06 (367ms Clean64)", "type": "ss", "server": "185.176.204.18", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
+  - {"name": "🇫🇷 France 08 (382ms Clean69)", "type": "ss", "server": "79.137.99.183", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
+  - {"name": "🇩🇪 Germany 09 (958ms Clean100)", "type": "vless", "server": "130.78.23.12", "port": 443, "uuid": "2b884bbc-5674-4360-a782-62189b5ec314", "tls": true, "skip-cert-verify": false, "network": "tcp", "flow": "xtls-rprx-vision", "servername": "de3.global-cdn.org", "client-fingerprint": "chrome", "reality-opts": {"public-key": "bg_o5_i-5MSy-t3CB3iyqIeI8Uqyy_wTP2kheJCXngg", "short-id": "f7d0420b8ab26060"}}
+  - {"name": "🇳🇱 Netherlands 10 (359ms Clean64)", "type": "ss", "server": "151.241.19.36", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "udp": true}
 proxy-groups:
   - name: "SELECT"
     type: select
-    proxies: ["AUTO-BEST", "FALLBACK", "🇫🇷 France 01 (418ms Clean82)", "🇫🇷 France 02 (423ms Clean82)", "🇫🇷 France 03 (422ms Clean82)", "🇫🇷 France 04 (417ms Clean82)", "🇩🇪 Germany 05 (311ms Clean64)", "🇫🇷 France 06 (330ms Clean69)", "🇫🇷 France 07 (407ms Clean64)", "🇫🇷 France 08 (432ms Clean64)", "🇳🇱 Netherlands 09 (420ms Clean64)", "🇳🇱 Netherlands 10 (409ms Clean64)"]
+    proxies: ["AUTO-BEST", "FALLBACK", "🇫🇷 France 01 (495ms Clean82)", "🇫🇷 France 02 (501ms Clean82)", "🇫🇷 France 03 (492ms Clean82)", "🇫🇷 France 04 (484ms Clean82)", "🇩🇪 Germany 05 (453ms Clean82)", "🇩🇪 Germany 06 (367ms Clean64)", "🇫🇷 France 08 (382ms Clean69)", "🇩🇪 Germany 09 (958ms Clean100)", "🇳🇱 Netherlands 10 (359ms Clean64)"]
   - name: "AUTO-BEST"
     type: url-test
-    proxies: ["🇫🇷 France 01 (418ms Clean82)", "🇫🇷 France 02 (423ms Clean82)", "🇫🇷 France 03 (422ms Clean82)", "🇫🇷 France 04 (417ms Clean82)", "🇩🇪 Germany 05 (311ms Clean64)", "🇫🇷 France 06 (330ms Clean69)", "🇫🇷 France 07 (407ms Clean64)", "🇫🇷 France 08 (432ms Clean64)", "🇳🇱 Netherlands 09 (420ms Clean64)", "🇳🇱 Netherlands 10 (409ms Clean64)"]
+    proxies: ["🇫🇷 France 01 (495ms Clean82)", "🇫🇷 France 02 (501ms Clean82)", "🇫🇷 France 03 (492ms Clean82)", "🇫🇷 France 04 (484ms Clean82)", "🇩🇪 Germany 05 (453ms Clean82)", "🇩🇪 Germany 06 (367ms Clean64)", "🇫🇷 France 08 (382ms Clean69)", "🇩🇪 Germany 09 (958ms Clean100)", "🇳🇱 Netherlands 10 (359ms Clean64)"]
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
   - name: "FALLBACK"
     type: fallback
-    proxies: ["🇫🇷 France 01 (418ms Clean82)", "🇫🇷 France 02 (423ms Clean82)", "🇫🇷 France 03 (422ms Clean82)", "🇫🇷 France 04 (417ms Clean82)", "🇩🇪 Germany 05 (311ms Clean64)", "🇫🇷 France 06 (330ms Clean69)", "🇫🇷 France 07 (407ms Clean64)", "🇫🇷 France 08 (432ms Clean64)", "🇳🇱 Netherlands 09 (420ms Clean64)", "🇳🇱 Netherlands 10 (409ms Clean64)"]
+    proxies: ["🇫🇷 France 01 (495ms Clean82)", "🇫🇷 France 02 (501ms Clean82)", "🇫🇷 France 03 (492ms Clean82)", "🇫🇷 France 04 (484ms Clean82)", "🇩🇪 Germany 05 (453ms Clean82)", "🇩🇪 Germany 06 (367ms Clean64)", "🇫🇷 France 08 (382ms Clean69)", "🇩🇪 Germany 09 (958ms Clean100)", "🇳🇱 Netherlands 10 (359ms Clean64)"]
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
 rules:

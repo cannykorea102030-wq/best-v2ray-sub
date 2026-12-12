@@ -1,1 +1,0 @@
-trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@sclass-c2.catcat321.com:20003?security=tls&sni=hk.catxstar.com&path=/#%F0%9F%87%AC%F0%9F%87%A7%20United%20Kingdom%20%28%2301%29%20%7C%20IP%3A217.217.222.229%20%7C%20502ms%20%7C%2015.5Mbps%20%7C%20Clean%3A82%20%7C%20trojan
